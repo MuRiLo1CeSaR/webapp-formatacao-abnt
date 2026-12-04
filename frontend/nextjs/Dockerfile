@@ -7,7 +7,7 @@ ENV NEXT_PUBLIC_API_BASE=http://localhost:8000 \
     PORT=3000
 
 COPY package.json ./
-RUN npm install --no-audit --no-fund
+RUN npm install --no-audit --no-fund --include=dev
 
 COPY . .
 RUN npm run build
