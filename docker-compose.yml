@@ -1,0 +1,43 @@
+# Docker Compose — Web App Formatação ABNT (FASE 4)
+# Sobe API (FastAPI:8000) + Web (Next.js:3000) em rede compartilhada.
+# Execute: docker compose up --build
+# Acesse:  http://localhost:3000  (web)  e  http://localhost:8000  (API)
+
+services:
+  backend:
+    build: ./backend/fastapi
+    container_name: abnt-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OUTPUT_DIR=/app/output
+    volumes:
+      - abnt_output:/app/output
+    networks:
+      - abnt_net
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build: ./frontend/nextjs
+    container_name: abnt-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE=http://localhost:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - abnt_net
+
+networks:
+  abnt_net:
+    driver: bridge
+
+volumes:
+  abnt_output:
