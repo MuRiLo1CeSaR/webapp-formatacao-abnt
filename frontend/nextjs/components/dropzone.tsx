@@ -305,6 +305,7 @@ export function Dropzone({
   }
 
   const label = acceptLabel(accept);
+  const fileNoun = label === "ARQUIVO" ? "arquivo" : label.toLowerCase();
   const hasFile = file !== null;
 
   const prompt =
@@ -316,7 +317,7 @@ export function Dropzone({
           ? "Arquivo pronto para revisão"
           : state === "hover"
             ? "Solte seu arquivo aqui"
-            : `Arraste seu arquivo ${label.toLowerCase()}`;
+            : `Arraste seu arquivo ${fileNoun}`;
 
   const hint =
     state === "reject"
@@ -345,7 +346,7 @@ export function Dropzone({
         className={styles.zone}
         role="button"
         tabIndex={disabled ? -1 : 0}
-        aria-label="Solte o arquivo .docx aqui ou clique para selecionar"
+        aria-label={`Solte o arquivo ${fileNoun} aqui ou clique para selecionar`}
         aria-describedby={hintId}
         aria-disabled={disabled || undefined}
         onClick={openPicker}

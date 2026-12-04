@@ -457,8 +457,20 @@
   background-color: var(--color-accent);
 }
 
+.swatchAccentHover {
+  background-color: var(--color-accent-hover);
+}
+
 .swatchAccentSoft {
   background-color: var(--color-accent-soft);
+}
+
+.swatchLine {
+  background-color: var(--color-line);
+}
+
+.swatchFocus {
+  background-color: var(--color-focus);
 }
 
 .swatchSuccess {
@@ -564,6 +576,11 @@
 .typeLg {
   font-size: var(--text-lg);
   line-height: var(--leading-snug);
+}
+
+.typeMd {
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
 }
 
 .typeBase {

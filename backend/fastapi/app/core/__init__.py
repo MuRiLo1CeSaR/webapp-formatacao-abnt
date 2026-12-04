@@ -1,0 +1,33 @@
+"""Core do modulo ABNT."""
+
+from .abnt_rules import (  # noqa: F401
+    ABNT_FONT_SIZE_DEFAULT,
+    ABNT_LINE_SPACING_DEFAULT,
+    ABNT_MARGINS_DEFAULT,
+    ABNT_ORIENTATION_DEFAULT,
+    ABNT_PAGE_SIZE_DEFAULT,
+    ABNT_TEXT_ALIGNMENT_DEFAULT,
+    CITATION_BLOCK_INDENT_CM,
+    CITATION_BLOCK_MIN_LINES,
+    CITATION_SHORT_MAX_LINES,
+    PRELIMINARY_SECTION_ORDER,
+    expected_margins,
+    is_block_citation,
+    is_short_citation,
+)
+
+__all__ = [
+    "ABNT_FONT_SIZE_DEFAULT",
+    "ABNT_LINE_SPACING_DEFAULT",
+    "ABNT_MARGINS_DEFAULT",
+    "ABNT_ORIENTATION_DEFAULT",
+    "ABNT_PAGE_SIZE_DEFAULT",
+    "ABNT_TEXT_ALIGNMENT_DEFAULT",
+    "CITATION_BLOCK_INDENT_CM",
+    "CITATION_BLOCK_MIN_LINES",
+    "CITATION_SHORT_MAX_LINES",
+    "PRELIMINARY_SECTION_ORDER",
+    "expected_margins",
+    "is_block_citation",
+    "is_short_citation",
+]

@@ -168,7 +168,7 @@ export function DesignSystemPreview() {
         <div className={styles.block}>
           <div className={styles.blockHead}>
             <h3 className={styles.blockTitle}>Paleta editorial</h3>
-            <span className={styles.blockTag}>12 tokens</span>
+            <span className={styles.blockTag}>15 amostras</span>
           </div>
 
           <div className={styles.swatchGrid}>
@@ -225,11 +225,34 @@ export function DesignSystemPreview() {
             </div>
             <div className={styles.swatch}>
               <span
+                className={`${styles.swatchChip} ${styles.swatchAccentHover}`}
+              />
+              <div className={styles.swatchInfo}>
+                <span className={styles.swatchName}>accent-hover</span>
+                <span className={styles.swatchValue}>#4E2A1E</span>
+              </div>
+            </div>
+            <div className={styles.swatch}>
+              <span
                 className={`${styles.swatchChip} ${styles.swatchAccentSoft}`}
               />
               <div className={styles.swatchInfo}>
                 <span className={styles.swatchName}>accent-soft</span>
                 <span className={styles.swatchValue}>#EADFD3</span>
+              </div>
+            </div>
+            <div className={styles.swatch}>
+              <span className={`${styles.swatchChip} ${styles.swatchLine}`} />
+              <div className={styles.swatchInfo}>
+                <span className={styles.swatchName}>line</span>
+                <span className={styles.swatchValue}>#D8D1C4</span>
+              </div>
+            </div>
+            <div className={styles.swatch}>
+              <span className={`${styles.swatchChip} ${styles.swatchFocus}`} />
+              <div className={styles.swatchInfo}>
+                <span className={styles.swatchName}>focus</span>
+                <span className={styles.swatchValue}>#A85D24</span>
               </div>
             </div>
             <div className={styles.swatch}>
@@ -310,6 +333,14 @@ export function DesignSystemPreview() {
                 className={`${styles.typeSample} ${styles.typeSerif} ${styles.typeLg}`}
               >
                 Sumário, resumo e epígrafe
+              </span>
+            </div>
+            <div className={styles.typeRow}>
+              <span className={styles.typeMeta}>md · 18 / 1.55</span>
+              <span
+                className={`${styles.typeSample} ${styles.typeSans} ${styles.typeMd}`}
+              >
+                A leitura começa antes do primeiro parágrafo: no ritmo da mancha.
               </span>
             </div>
             <div className={styles.typeRow}>
@@ -537,7 +568,7 @@ export function DesignSystemPreview() {
                 </li>
               </ul>
 
-              <p className={styles.asideEyebrow}>Callback</p>
+              <p className={styles.asideEyebrow}>Retorno</p>
               <p className={styles.callbackValue}>
                 {selectedFile ? selectedFile.name : "aguardando arquivo"}
               </p>

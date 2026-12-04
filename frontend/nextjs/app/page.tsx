@@ -1,217 +1,277 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import type { Metadata } from "next";
+
+import { Dropzone } from "../components/dropzone";
+import { LinterPanel } from "../components/linter-panel";
 import { PrivacySeal } from "../components/privacy-seal";
+import { EditorialButton } from "../components/editorial-button";
+import { MetadataForm } from "../components/metadata-form";
+import { DocumentPreview } from "../components/document-preview";
+import { DownloadAction } from "../components/download-action";
+import { ErrorBanner } from "../components/error-banner";
+
+import {
+  API_BASE,
+  healthCheck,
+  lintDocument,
+  formatDocument,
+  apiErrorMessage,
+  AbntApiError,
+} from "../lib/api";
+import type { FormatRequest, FormatResponse, LintResponse, LinterItem } from "../lib/contract";
+import { extractDocxHtml, htmlToFormatRequest } from "../lib/mammoth-converter";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Formatação acadêmica com rigor editorial",
-  description:
-    "Envie seu documento .docx e revise a formatação ABNT com avisos precisos, pré-visualização editorial e privacidade total.",
-};
+type Step = "idle" | "metadata" | "lint" | "done";
 
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-      <path
-        d="M3 8h9M8.5 3.5 13 8l-4.5 4.5"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+export default function EditorPage() {
+  const [step, setStep] = useState<Step>("idle");
+  const [file, setFile] = useState<File | null>(null);
+  const [draft, setDraft] = useState<FormatRequest | null>(null);
+  const [lintResult, setLintResult] = useState<LintResponse | null>(null);
+  const [formatResult, setFormatResult] = useState<FormatResponse | null>(null);
+  const [apiError, setApiError] = useState<{ message: string; status?: number } | null>(null);
+  const [apiOnline, setApiOnline] = useState<boolean | null>(null);
+  const [linting, setLinting] = useState(false);
+  const [formatting, setFormatting] = useState(false);
+
+  // Verifica se o backend FastAPI está disponível antes de habilitar ações.
+  useEffect(() => {
+    healthCheck()
+      .then(() => setApiOnline(true))
+      .catch(() => setApiOnline(false));
+  }, []);
+
+  const clearError = useCallback(() => setApiError(null), []);
+
+  // Arraste/soltura do .docx: extração 100% client-side via Mammoth.js.
+  // O arquivo nunca sai do navegador; somente o JSON estrutural trafega.
+  const handleFile = useCallback(
+    async (nextFile: File) => {
+      setFile(nextFile);
+      setDraft(null);
+      setLintResult(null);
+      setFormatResult(null);
+      setApiError(null);
+      setStep("metadata");
+      try {
+        const { html } = await extractDocxHtml(nextFile);
+        setDraft(htmlToFormatRequest(html, nextFile.name));
+      } catch (err) {
+        setApiError({ message: apiErrorMessage(err) });
+        setStep("idle");
+      }
+    },
+    []
   );
-}
 
-export default function HomePage() {
+  const requiredMissing = useCallback((): string[] => {
+    if (!draft) return ["documento"];
+    const m = draft.document.metadata;
+    const missing: string[] = [];
+    if (!m.title) missing.push("título");
+    if (!m.author?.name) missing.push("autor");
+    if (!m.institution) missing.push("instituição");
+    if (!m.course) missing.push("curso");
+    return missing;
+  }, [draft]);
+
+  const handleLint = useCallback(async () => {
+    if (!draft) return;
+    const missing = requiredMissing();
+    if (missing.length > 0) {
+      setApiError({ message: `Preencha os campos obrigatórios: ${missing.join(", ")}.` });
+      return;
+    }
+    setApiError(null);
+    setLinting(true);
+    try {
+      const result = await lintDocument(draft);
+      setLintResult(result);
+      setStep("lint");
+    } catch (err) {
+      setApiError({ message: apiErrorMessage(err), status: err instanceof AbntApiError ? err.status : undefined });
+    } finally {
+      setLinting(false);
+    }
+  }, [draft, requiredMissing]);
+
+  const handleFormat = useCallback(async () => {
+    if (!draft) return;
+    setApiError(null);
+    setFormatting(true);
+    try {
+      const result = await formatDocument(draft);
+      setFormatResult(result);
+      setStep("done");
+    } catch (err) {
+      setApiError({ message: apiErrorMessage(err), status: err instanceof AbntApiError ? err.status : undefined });
+    } finally {
+      setFormatting(false);
+    }
+  }, [draft]);
+
+  const handleReset = useCallback(() => {
+    setStep("idle");
+    setFile(null);
+    setDraft(null);
+    setLintResult(null);
+    setFormatResult(null);
+    setApiError(null);
+  }, []);
+
+  const linterItems: LinterItem[] = (lintResult?.violations ?? []).map((v, i) => ({
+    id: `${v.location ?? "root"}-${i}`,
+    severity: v.severity === "warning" ? "warn" : "error",
+    message: v.message,
+    rule: v.rule,
+  }));
+
   return (
-    <main className={styles.page}>
+    <main className={styles.root}>
       <header className={styles.masthead}>
         <Link href="/" className={styles.brand} aria-label="ABNT Editorial">
-          <span className={styles.brandMark} aria-hidden="true">
-            A.
-          </span>
+          <span className={styles.brandMark} aria-hidden="true">A.</span>
           <span className={styles.brandText}>
             <span className={styles.brandName}>ABNT Editorial</span>
             <span className={styles.brandSub}>Formatação acadêmica</span>
           </span>
         </Link>
-
         <nav className={styles.nav} aria-label="Navegação principal">
-          <a href="#como-funciona" className={styles.navLink}>
-            Como funciona
-          </a>
-          <Link href="/design-system" className={styles.navCta}>
+          <Link href="/design-system" className={styles.navLink}>
             Sistema de design
-            <ArrowIcon />
           </Link>
         </nav>
+        {apiOnline === false && (
+          <span className={styles.apiOffline}>
+            Backend offline ({API_BASE})
+          </span>
+        )}
       </header>
 
-      <section className={styles.hero} aria-labelledby="home-title">
-        <div className={styles.heroCopy}>
-          <p className={styles.kicker}>
-            <span>Padrão ABNT</span>
-            <span className={styles.kickerDivider} aria-hidden="true" />
-            Editor acadêmico
-          </p>
+      <ErrorBanner message={apiError?.message ?? null} onDismiss={clearError} status={apiError?.status} />
 
-          <h1 className={styles.heroTitle} id="home-title">
-            Formatação ABNT com o rigor de uma casa editorial.
-          </h1>
+      <div className={styles.workspace}>
+        <aside className={styles.sidebar} aria-label="Envio e metadados">
+          {file ? null : (
+            <section className={styles.card}>
+              <Dropzone accept=".docx" onFileChange={handleFile} disabled={step !== "idle"} />
+              <PrivacySeal className={styles.seal} />
+              <p className={styles.hint}>
+                Arraste um <strong>.docx</strong> para a área ou clique para
+                selecionar. A extração roda inteiramente no navegador.
+              </p>
+            </section>
+          )}
 
-          <p className={styles.heroLead}>
-            Envie o seu <strong>.docx</strong> e revise margens, citações,
-            sumário e referências com a precisão de quem trata o texto como
-            matéria de livro — não como formulário.
-          </p>
+          {draft && (
+            <>
+              <section className={styles.card}>
+                <MetadataForm
+                  document={draft!.document}
+                  onChange={(doc) => setDraft({ ...draft!, document: doc })}
+                />
+              </section>
 
-          <div className={styles.heroActions}>
-            <Link href="/design-system" className={styles.primaryCta}>
-              Explorar o sistema
-              <ArrowIcon />
-            </Link>
-            <a href="#como-funciona" className={styles.secondaryCta}>
-              Ver como funciona
-            </a>
-          </div>
-
-          <PrivacySeal className={styles.seal} />
-
-          <ul className={styles.trustRow} aria-label="Normas cobertas">
-            <li>NBR 14724</li>
-            <li>NBR 6023</li>
-            <li>NBR 6028</li>
-            <li>NBR 10520</li>
-          </ul>
-        </div>
-
-        <div className={styles.previewWrap} aria-hidden="true">
-          <div className={styles.previewFrame}>
-            <div className={styles.frameTop}>
-              <span className={styles.frameLabel}>DOCX</span>
-              <span className={styles.frameMeta}>pré-visualização</span>
-            </div>
-
-            <div className={styles.sheet}>
-              <span className={styles.marginNoteLeft}>3 cm</span>
-              <span className={styles.marginNoteRight}>2 cm</span>
-
-              <div className={styles.sheetInner}>
-                <p className={styles.sheetInstitution}>
-                  Universidade Federal · Programa de Pós-Graduação
-                </p>
-
-                <h2 className={styles.sheetTitle}>
-                  A formação do romance brasileiro
-                </h2>
-                <p className={styles.sheetSubtitle}>
-                  Literatura, circulação e crítica · 1930–1960
-                </p>
-
-                <span className={styles.sheetRule} />
-
-                <p className={styles.sheetByline}>Marina Andrade</p>
-
-                <div className={styles.sheetLines}>
-                  <span className={`${styles.line} ${styles.lineFull}`} />
-                  <span className={`${styles.line} ${styles.lineWide}`} />
-                  <span className={`${styles.line} ${styles.lineMid}`} />
-                  <span className={`${styles.line} ${styles.lineFull}`} />
-                  <span className={`${styles.line} ${styles.lineShort}`} />
-                  <span className={`${styles.line} ${styles.lineWide}`} />
-                  <span className={`${styles.line} ${styles.lineFull}`} />
-                  <span className={`${styles.line} ${styles.lineMid}`} />
-                  <span className={`${styles.line} ${styles.lineShort}`} />
-                </div>
-
-                <p className={styles.sheetFootnote}>
-                  1 · Cf. CANDIDO, Antonio. Formação da literatura brasileira.
-                  Belo Horizonte: Itatiaia, 2000. p. 34.
+              <div className={styles.actions}>
+                <EditorialButton
+                  variant="primary"
+                  fullWidth
+                  onClick={handleLint}
+                  disabled={linting || !apiOnline}
+                >
+                  {linting ? "Revisando…" : "Revisar com o linter ABNT"}
+                </EditorialButton>
+                <p className={styles.metaHint}>
+                  Somente o JSON estrutural é enviado ao servidor.
                 </p>
               </div>
+            </>
+          )}
+        </aside>
+
+        <section className={styles.panel} aria-label="Revisão e pré-visualização">
+          {!file && !draft && (
+            <div className={styles.empty}>
+              <span className={styles.emptyMark} aria-hidden="true">—</span>
+              <p className={styles.emptyTitle}>Aguardando documento</p>
+              <p className={styles.emptyText}>
+                Envie um .docx para extrair o conteúdo, revisar os metadados,
+                verificar as normas ABNT e exportar o documento formatado.
+              </p>
             </div>
+          )}
 
-            <div className={styles.frameBottom}>
-              <span>ABNT / NBR 14724</span>
-              <span>12 pt · entrelinha 1,5</span>
+          {step === "metadata" && (
+            <div className={styles.editorialCard}>
+              <h2 className={styles.sectionTitle}>Revisar metadados</h2>
+              <p className={styles.sectionLead}>
+                Confira título, autor, instituição e curso antes de rodar o
+                linter. Estes campos são obrigatórios no contrato de
+                formatação ABNT.
+              </p>
             </div>
-          </div>
+          )}
 
-          <div className={styles.previewCaption}>
-            <span className={styles.captionDot} />
-            Diagramação fiel ao padrão
-          </div>
-        </div>
-      </section>
+          {step === "lint" && (
+            <>
+              <LinterPanel
+                items={linterItems}
+                title={lintResult?.valid ? "Nenhuma violação encontrada" : "Avisos de formatação"}
+                onClear={() => setLintResult(null)}
+              />
+              <DocumentPreview
+                document={draft!.document}
+                formatting={draft!.document.formatting}
+              />
+              <div className={styles.actions}>
+                <EditorialButton
+                  variant="secondary"
+                  onClick={() => setStep("metadata")}
+                >
+                  Ajustar metadados
+                </EditorialButton>
+                <EditorialButton
+                  variant="primary"
+                  onClick={handleFormat}
+                  disabled={formatting || !apiOnline}
+                >
+                  {formatting ? "Gerando…" : "Gerar .docx e baixar"}
+                </EditorialButton>
+              </div>
+            </>
+          )}
 
-      <section
-        className={styles.process}
-        id="como-funciona"
-        aria-labelledby="process-title"
-      >
-        <header className={styles.processHead}>
-          <p className={styles.eyebrow}>Da submissão à defesa</p>
-          <h2 className={styles.processTitle} id="process-title">
-            Três gestos, nenhuma fricção.
-          </h2>
-        </header>
-
-        <div className={styles.steps}>
-          <article className={styles.step}>
-            <span className={styles.stepNumber}>01</span>
-            <h3 className={styles.stepTitle}>Envie o documento</h3>
-            <p className={styles.stepText}>
-              Arraste o .docx para a área de envio. O arquivo é lido localmente,
-              sem sair do navegador.
-            </p>
-            <span className={styles.stepDetail}>DOCX · sem upload</span>
-          </article>
-
-          <article className={styles.step}>
-            <span className={styles.stepNumber}>02</span>
-            <h3 className={styles.stepTitle}>Revise os avisos</h3>
-            <p className={styles.stepText}>
-              O linter aponta margens, fontes, citações e referências com
-              gravidade e norma de referência.
-            </p>
-            <span className={styles.stepDetail}>erro · aviso · informação</span>
-          </article>
-
-          <article className={styles.step}>
-            <span className={styles.stepNumber}>03</span>
-            <h3 className={styles.stepTitle}>Exporte com confiança</h3>
-            <p className={styles.stepText}>
-              Corrija o que importa e gere um documento pronto para a banca,
-              com a página no centro.
-            </p>
-            <span className={styles.stepDetail}>PDF · DOCX</span>
-          </article>
-        </div>
-      </section>
-
-      <section className={styles.closing} aria-label="Sistema de design">
-        <p className={styles.closingQuote}>
-          “O texto acadêmico merece a mesma atenção tipográfica de um livro.”
-        </p>
-        <Link href="/design-system" className={styles.closingLink}>
-          Conhecer o sistema de design
-          <ArrowIcon />
-        </Link>
-      </section>
+          {step === "done" && (
+            <>
+              <h2 className={styles.sectionTitle}>Documento gerado</h2>
+              <DownloadAction
+                fileName={formatResult?.documentName ?? null}
+                base64={formatResult?.docxBase64 ?? null}
+                downloadUrl={formatResult?.downloadUrl ?? null}
+              />
+              <p className={styles.hint}>
+                {formatResult?.warnings?.length
+                  ? `O linter apontou ${formatResult.warnings.length} aviso(s). Verifique antes de entregar à banca.`
+                  : "Sem avisos do linter no documento gerado."}
+              </p>
+              <div className={styles.actions}>
+                <EditorialButton variant="ghost" onClick={handleReset} fullWidth>
+                  Nova revisão
+                </EditorialButton>
+              </div>
+            </>
+          )}
+        </section>
+      </div>
 
       <footer className={styles.footer}>
-        <div className={styles.footerBrand}>
-          <span className={styles.brandMarkSmall} aria-hidden="true">
-            A.
-          </span>
-          <span className={styles.footerCopy}>
-            ABNT Editorial
-            <span className={styles.footerSub}>
-              Processamento local · Mammoth.js · normas ABNT
-            </span>
-          </span>
-        </div>
+        <span className={styles.footerCopy}>
+          ABNT Editorial · processamento local via Mammoth.js · normas NBR
+          14724 / 10520 / 6023
+        </span>
         <Link href="/design-system" className={styles.footerLink}>
           Documentação visual
         </Link>
