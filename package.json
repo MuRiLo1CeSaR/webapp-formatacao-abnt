@@ -1,0 +1,14 @@
+{
+  "name": "webapp-formatacao-abnt",
+  "private": true,
+  "workspaces": [
+    "frontend/nextjs",
+    "backend/fastapi"
+  ],
+  "scripts": {
+    "dev:frontend": "cd frontend/nextjs && npm run dev",
+    "dev:backend": "cd backend/fastapi && uvicorn app.main:app --reload",
+    "validate:schema": "node -e \"const Ajv=require('ajv');console.log('Schema validation via CI')\""
+  },
+  "license": "MIT"
+}

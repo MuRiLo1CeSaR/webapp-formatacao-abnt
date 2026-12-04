@@ -1,0 +1,301 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://exemplo.com/schemas/abnt-formatacao-contract.v1.json",
+  "title": "Contrato de Formatação ABNT — Frontend ↔ Backend",
+  "description": "Payload estrutural (front→back e back→front) para geração de .docx conforme ABNT NBR 14724 e NBR 10520. Discriminado por oneOf: FormatRequest (requer document) ou FormatResponse (requer jobId + status).",
+  "version": "1.0.0",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/FormatRequest" },
+    { "$ref": "#/$defs/FormatResponse" }
+  ],
+  "$defs": {
+    "BlockStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bold": { "type": "boolean" },
+        "italic": { "type": "boolean" },
+        "underline": { "type": "boolean" },
+        "fontSize": { "type": "integer", "minimum": 1 },
+        "fontFamily": { "type": "string" },
+        "textAlignment": { "type": "string", "enum": ["justified", "left", "center", "right"] },
+        "lineSpacing": { "type": "number", "minimum": 1, "maximum": 3 },
+        "firstLineIndent": { "type": "number", "minimum": 0 },
+        "spaceBefore": { "type": "number", "minimum": 0 },
+        "spaceAfter": { "type": "number", "minimum": 0 },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "backgroundColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "CitationData": {
+      "type": "object",
+      "required": ["author", "year"],
+      "additionalProperties": false,
+      "properties": {
+        "author": { "type": "string", "minLength": 1 },
+        "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+        "pages": { "type": "string" },
+        "type": { "type": "string", "enum": ["short", "block"], "default": "short" }
+      }
+    },
+    "FootnoteData": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "TableStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontSize": { "type": "integer", "minimum": 1, "default": 10 },
+        "textAlignment": { "type": "string", "enum": ["justified", "left", "center", "right"], "default": "left" },
+        "borders": { "type": "boolean", "default": true },
+        "headerBackground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "headerBold": { "type": "boolean", "default": true }
+      }
+    },
+    "Margins": {
+      "type": "object",
+      "required": ["top", "bottom", "left", "right"],
+      "additionalProperties": false,
+      "properties": {
+        "top": { "type": "number", "minimum": 0, "default": 3 },
+        "bottom": { "type": "number", "minimum": 0, "default": 2 },
+        "left": { "type": "number", "minimum": 0, "default": 3 },
+        "right": { "type": "number", "minimum": 0, "default": 2 },
+        "binding": { "type": "number", "minimum": 0, "default": 0 }
+      }
+    },
+    "Font": {
+      "type": "object",
+      "required": ["family", "size"],
+      "additionalProperties": false,
+      "properties": {
+        "family": { "type": "string", "enum": ["Arial", "Times New Roman", "Calibri", "Verdana"], "default": "Arial" },
+        "size": { "type": "integer", "minimum": 8, "maximum": 72, "default": 12 }
+      }
+    },
+    "ABNTFormatting": {
+      "type": "object",
+      "required": ["pageSize", "margins", "font", "lineSpacing"],
+      "additionalProperties": false,
+      "properties": {
+        "pageSize": { "type": "string", "enum": ["A4", "Letter", "Legal", "A3"], "default": "A4" },
+        "orientation": { "type": "string", "enum": ["portrait", "landscape"], "default": "portrait" },
+        "margins": { "$ref": "#/$defs/Margins" },
+        "font": { "$ref": "#/$defs/Font" },
+        "lineSpacing": { "type": "number", "minimum": 1, "maximum": 3, "default": 1.5 },
+        "textAlignment": { "type": "string", "enum": ["justified", "left", "center", "right"], "default": "justified" },
+        "paragraphIndent": { "type": "number", "minimum": 0, "default": 1.5 },
+        "spaceBeforeParagraph": { "type": "number", "minimum": 0, "default": 0 },
+        "spaceAfterParagraph": { "type": "number", "minimum": 0, "default": 0 }
+      }
+    },
+    "DocumentMetadata": {
+      "type": "object",
+      "required": ["title", "author", "institution", "course", "workType"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string" },
+        "author": {
+          "type": "object",
+          "required": ["name"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "email": { "type": "string", "format": "email" },
+            "registration": { "type": "string" },
+            "course": { "type": "string" }
+          }
+        },
+        "institution": { "type": "string", "minLength": 1 },
+        "course": { "type": "string" },
+        "degree": { "type": "string" },
+        "workType": { "type": "string", "enum": ["monografia", "dissertacao", "tese", "artigo", "relatorio", "outro"] },
+        "city": { "type": "string" },
+        "year": { "type": "integer", "minimum": 1900, "maximum": 2100 }
+      }
+    },
+    "ParagraphBlock": {
+      "type": "object",
+      "required": ["kind", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "const": "paragraph" },
+        "text": { "type": "string" },
+        "style": { "$ref": "#/$defs/BlockStyle" }
+      }
+    },
+    "HeadingBlock": {
+      "type": "object",
+      "required": ["kind", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "const": "heading" },
+        "text": { "type": "string" },
+        "level": { "type": "integer", "minimum": 1, "maximum": 3, "default": 1 },
+        "style": { "$ref": "#/$defs/BlockStyle" }
+      }
+    },
+    "CitationBlock": {
+      "type": "object",
+      "required": ["kind", "text", "citation"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "const": "citation" },
+        "text": { "type": "string" },
+        "citation": { "$ref": "#/$defs/CitationData" },
+        "style": { "$ref": "#/$defs/BlockStyle" }
+      }
+    },
+    "FootnoteBlock": {
+      "type": "object",
+      "required": ["kind", "footnote"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "const": "footnote" },
+        "footnote": { "$ref": "#/$defs/FootnoteData" },
+        "style": { "$ref": "#/$defs/BlockStyle" }
+      }
+    },
+    "TableBlock": {
+      "type": "object",
+      "required": ["kind", "caption", "columns", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "const": "table" },
+        "caption": { "type": "string" },
+        "columns": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "rows": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } },
+        "style": { "$ref": "#/$defs/TableStyle" }
+      }
+    },
+    "FigureBlock": {
+      "type": "object",
+      "required": ["kind", "caption"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "const": "figure" },
+        "caption": { "type": "string" },
+        "src": { "type": "string" },
+        "alt": { "type": "string" },
+        "width": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "alignment": { "type": "string", "enum": ["left", "center", "right"], "default": "center" }
+      }
+    },
+    "EquationBlock": {
+      "type": "object",
+      "required": ["kind", "content"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "const": "equation" },
+        "content": { "type": "string" },
+        "label": { "type": "string" },
+        "caption": { "type": "string" },
+        "alignment": { "type": "string", "enum": ["left", "center", "right"], "default": "center" },
+        "numbered": { "type": "boolean", "default": true }
+      }
+    },
+    "PageBreakBlock": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "const": "pageBreak" }
+      }
+    },
+    "ListBlock": {
+      "type": "object",
+      "required": ["kind", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "const": "list" },
+        "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "ordered": { "type": "boolean", "default": false },
+        "start": { "type": "integer", "default": 1 }
+      }
+    },
+    "ContentBlock": {
+      "oneOf": [
+        { "$ref": "#/$defs/ParagraphBlock" },
+        { "$ref": "#/$defs/HeadingBlock" },
+        { "$ref": "#/$defs/CitationBlock" },
+        { "$ref": "#/$defs/FootnoteBlock" },
+        { "$ref": "#/$defs/TableBlock" },
+        { "$ref": "#/$defs/FigureBlock" },
+        { "$ref": "#/$defs/EquationBlock" },
+        { "$ref": "#/$defs/PageBreakBlock" },
+        { "$ref": "#/$defs/ListBlock" }
+      ]
+    },
+    "Section": {
+      "type": "object",
+      "required": ["type", "blocks"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["cover", "abstract", "resumo", "keywords", "tableOfContents", "listOfFigures", "listOfTables", "body", "references", "annexes", "appendices"]
+        },
+        "title": { "type": "string" },
+        "startOnNewPage": { "type": "boolean", "default": true },
+        "blocks": { "type": "array", "items": { "$ref": "#/$defs/ContentBlock" } }
+      }
+    },
+    "AbntDocument": {
+      "type": "object",
+      "required": ["metadata", "formatting", "sections"],
+      "additionalProperties": false,
+      "properties": {
+        "metadata": { "$ref": "#/$defs/DocumentMetadata" },
+        "formatting": { "$ref": "#/$defs/ABNTFormatting" },
+        "sections": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Section" } }
+      }
+    },
+    "GenerateOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generateCoverPage": { "type": "boolean", "default": true },
+        "generateTableOfContents": { "type": "boolean", "default": true },
+        "includePageNumbers": { "type": "boolean", "default": true },
+        "outputFileName": { "type": "string", "default": "documento_abnt.docx" },
+        "privacyMode": { "type": "boolean", "default": true }
+      }
+    },
+    "FormatRequest": {
+      "type": "object",
+      "required": ["schemaVersion", "document"],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": { "type": "string", "const": "1.0.0" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "document": { "$ref": "#/$defs/AbntDocument" },
+        "options": { "$ref": "#/$defs/GenerateOptions" }
+      }
+    },
+    "FormatResponse": {
+      "type": "object",
+      "required": ["jobId", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "jobId": { "type": "string" },
+        "status": { "type": "string", "enum": ["queued", "processing", "done", "error"] },
+        "documentName": { "type": ["string", "null"] },
+        "downloadUrl": { "type": ["string", "null"], "format": "uri" },
+        "docxBase64": { "type": ["string", "null"] },
+        "pageCount": { "type": ["integer", "null"], "minimum": 0 },
+        "wordCount": { "type": ["integer", "null"], "minimum": 0 },
+        "warnings": { "type": ["array", "null"], "items": { "type": "string" } },
+        "error": { "type": ["string", "null"] },
+        "generatedAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    }
+  }
+}

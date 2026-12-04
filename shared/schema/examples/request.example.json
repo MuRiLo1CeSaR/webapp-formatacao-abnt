@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-04T14:30:00-03:00",
+  "document": {
+    "metadata": {
+      "title": "Inteligência Artificial aplicada ao Ensino Fundamental",
+      "subtitle": "Um estudo sobre o uso de modelos generativos em sala de aula",
+      "author": {
+        "name": "Ana Silva Oliveira",
+        "email": "ana.oliveira@exemplo.edu.br",
+        "registration": "202400123",
+        "course": "Licenciatura em Computação"
+      },
+      "institution": "Instituto Federal de Educação, Ciência e Tecnologia",
+      "course": "Licenciatura em Computação",
+      "degree": "Graduação",
+      "workType": "monografia",
+      "city": "São Paulo",
+      "year": 2026
+    },
+    "formatting": {
+      "pageSize": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "top": 3,
+        "bottom": 2,
+        "left": 3,
+        "right": 2,
+        "binding": 0
+      },
+      "font": {
+        "family": "Arial",
+        "size": 12
+      },
+      "lineSpacing": 1.5,
+      "textAlignment": "justified",
+      "paragraphIndent": 1.5,
+      "spaceBeforeParagraph": 0,
+      "spaceAfterParagraph": 0
+    },
+    "sections": [
+      {
+        "type": "cover",
+        "startOnNewPage": true,
+        "blocks": []
+      },
+      {
+        "type": "resumo",
+        "title": "Resumo",
+        "startOnNewPage": true,
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Este trabalho apresenta uma investigação sobre a aplicação de inteligência artificial generativa no ensino fundamental, abordando benefícios, riscos e diretrizes de uso pedagógico. A pesquisa foi desenvolvida com base em revisão bibliográfica e análise de casos de uso em escolas públicas.",
+            "style": {
+              "textAlignment": "justified",
+              "lineSpacing": 1.5,
+              "firstLineIndent": 1.5
+            }
+          },
+          {
+            "kind": "paragraph",
+            "text": "Inteligência artificial; Ensino Fundamental; Tecnologia educacional; Modelo generativo.",
+            "style": {
+              "textAlignment": "justified",
+              "firstLineIndent": 1.5
+            }
+          }
+        ]
+      },
+      {
+        "type": "abstract",
+        "title": "Abstract",
+        "startOnNewPage": true,
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "This paper presents an investigation on the application of generative artificial intelligence in elementary school, addressing benefits, risks and pedagogical usage guidelines.",
+            "style": {
+              "textAlignment": "justified",
+              "lineSpacing": 1.5,
+              "firstLineIndent": 1.5
+            }
+          },
+          {
+            "kind": "paragraph",
+            "text": "Artificial intelligence; Elementary school; Educational technology; Generative model.",
+            "style": {
+              "textAlignment": "justified",
+              "firstLineIndent": 1.5
+            }
+          }
+        ]
+      },
+      {
+        "type": "tableOfContents",
+        "title": "Sumário",
+        "startOnNewPage": true,
+        "blocks": []
+      },
+      {
+        "type": "body",
+        "title": "Introdução",
+        "startOnNewPage": true,
+        "blocks": [
+          {
+            "kind": "heading",
+            "text": "1. Contexto",
+            "level": 1
+          },
+          {
+            "kind": "paragraph",
+            "text": "A expansão das ferramentas de inteligência artificial generativa impôs novas demandas às práticas docentes.",
+            "style": {
+              "firstLineIndent": 1.5,
+              "textAlignment": "justified"
+            }
+          },
+          {
+            "kind": "citation",
+            "text": "Segundo Silva (2025), a integração dessas tecnologias requer planejamento curricular cuidadoso.",
+            "citation": {
+              "author": "Silva",
+              "year": 2025,
+              "pages": "23",
+              "type": "short"
+            }
+          },
+          {
+            "kind": "citation",
+            "text": "Pesquisas indicam que o uso indiscriminado de modelos generativos pode comprometer o desenvolvimento da autonomia intelectual dos estudantes, bem como reproduzir vieses presentes nos dados de treinamento.",
+            "citation": {
+              "author": "Souza e Santos",
+              "year": 2024,
+              "pages": "112-115",
+              "type": "block"
+            }
+          },
+          {
+            "kind": "footnote",
+            "footnote": {
+              "text": "Ver mais em Ministério da Educação (2023), Diretrizes BNCC."
+            }
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Definir objetivos de aprendizagem claros.",
+              "Selecionar ferramentas adequadas à faixa etária.",
+              "Estabelecer regras de uso responsável."
+            ],
+            "ordered": false
+          },
+          {
+            "kind": "table",
+            "caption": "Tabela 1 - Comparativo de ferramentas de IA generativa",
+            "columns": ["Ferramenta", "Uso educacional", "Restrição etária"],
+            "rows": [
+              ["ChatGPT", "Geração de textos e exercícios", "13+"],
+              ["Gamma", "Criação de apresentações", "13+"],
+              ["Canva IA", "Edição de imagens para projetos", "Livre"]
+            ],
+            "style": {
+              "fontSize": 10,
+              "textAlignment": "left",
+              "borders": true,
+              "headerBold": true
+            }
+          },
+          {
+            "kind": "figure",
+            "caption": "Figura 1 - Fluxo de trabalho do professor com IA generativa",
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGWWj0YlgAAAABJRU5ErkJggg==",
+            "alt": "Diagrama de fluxo: planejamento → geração → revisão → aplicação em sala",
+            "width": 12,
+            "alignment": "center"
+          },
+          {
+            "kind": "equation",
+            "content": "E = m c^2",
+            "label": "eq:1",
+            "caption": "Equação da equivalência massa-energia",
+            "alignment": "center",
+            "numbered": true
+          },
+          {
+            "kind": "pageBreak"
+          }
+        ]
+      },
+      {
+        "type": "references",
+        "title": "Referências",
+        "startOnNewPage": true,
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "SILVA, Carlos Eduardo. Inteligência artificial na educação básica. São Paulo: Editora Acadêmica, 2025.",
+            "style": { "textAlignment": "left", "firstLineIndent": 0 }
+          },
+          {
+            "kind": "paragraph",
+            "text": "SOUZA, Maria; SANTOS, João. Ética e vieses em modelos generativos. Revista de Tecnologia, v. 12, n. 3, p. 110-120, 2024.",
+            "style": { "textAlignment": "left", "firstLineIndent": 0 }
+          }
+        ]
+      },
+      {
+        "type": "annexes",
+        "title": "Anexos",
+        "startOnNewPage": true,
+        "blocks": [
+          {
+            "kind": "heading",
+            "text": "Anexo A - Termo de consentimento",
+            "level": 1
+          },
+          {
+            "kind": "paragraph",
+            "text": "Este termo autoriza o uso dos dados coletados exclusivamente para fins acadêmicos."
+          }
+        ]
+      }
+    ]
+  },
+  "options": {
+    "generateCoverPage": true,
+    "generateTableOfContents": true,
+    "includePageNumbers": true,
+    "outputFileName": "monografia_ia_educacao.docx",
+    "privacyMode": true
+  }
+}
