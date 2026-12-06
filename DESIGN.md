@@ -1,28 +1,36 @@
 ---
 design_system: "linear-editorial-abnt"
 brand_anchor: "Linear"
-version: "1.0.0"
+version: "1.1.0"
 created: "2026-12-06"
 status: "approved"
+grilling: "completed"
 ---
 
 # DESIGN.md — Web App Formatação ABNT
 
 ## Design Read
 
-Reading this as: academic productivity SaaS for Brazilian university students and researchers, with an editorial/minimalist language, leaning toward Linear-style design system (Geist type, warm gray surfaces, blue accent, restrained motion).
+Reading this as: academic productivity tool for Brazilian university engineering students and colleagues, with an editorial/minimalist human language, leaning toward Linear-style design system (Geist type, warm gray surfaces, blue accent, restrained motion).
+
+**Grilling responses:**
+1. **FOR:** Computer engineering student and colleagues who format TCCs and academic papers at night, stressed about ABNT rules.
+2. **Why Linear:** signals precision, technical confidence, editorial restraint — exactly what an engineering student needs when submitting work to a professor.
+3. **User DOES after:** checks everything is correct, then sends to professor or prints the paper. The app's job ends at a clean, downloadable .docx they trust.
+4. **Where stuck:** homepage feels soulless/empty — needs humanity, not template polish.
+5. **Nothing cut:** design is intentionally simple — keep it that way, add soul through typography and copy, not features.
 
 ## Three Dials
 
 | Dial | Value | Meaning |
 |------|-------|---------|
-| DESIGN_VARIANCE | 6 | Asymmetrical layouts, split hero, intentional white space — not centered/template |
-| MOTION_INTENSITY | 5 | Fade-in-up on section entrance, smooth hover transitions, no entrance spam |
+| DESIGN_VARIANCE | 6 | Asymmetrical layouts, intentional white space — not centered/template |
+| MOTION_INTENSITY | 5 | Fade-in-up entrance, smooth hover 200ms, no animation spam |
 | VISUAL_DENSITY | 3 | Airy, premium, academic — whitespace as a signal, not filler |
 
 ## Brand Anchor: Linear
 
-Linear is the anchor for developer/dev-tools products. For ABNT formatador we adapt it to academic: editorial dark-ish surfaces, monospace hierarchy for technical elements, restrained blue accent, generous whitespace.
+Linear is the anchor for developer/dev-tools products. For ABNT formatador we adapt it to academic: editorial dark-ish surfaces, monospace hierarchy for technical elements (file names, paths), restrained blue accent, generous whitespace.
 
 **Do not blend brands.** One system only.
 
@@ -111,6 +119,7 @@ Gap between columns: `space-8` minimum (32px).
 - **One hero pattern per page** — don't compose multiple decorative effects.
 - **Section rhythm:** alternate full-width / wide / contained widths.
 - **Left-align body text** — never justify.
+- **Homepage needs humanity:** avoid empty/template feel. Use real copy, real examples, real academic context.
 
 ## Motion
 
@@ -158,7 +167,7 @@ Gap between columns: `space-8` minimum (32px).
 
 ## Pre-Flight Checklist
 
-- [ ] Design Read declared
+- [ ] Design Read declared (with grilling responses)
 - [ ] Three dials set
 - [ ] Brand anchor selected (Linear)
 - [ ] Tokens defined in DESIGN.md
@@ -166,3 +175,4 @@ Gap between columns: `space-8` minimum (32px).
 - [ ] Component inventory named
 - [ ] Responsive breakpoints defined
 - [ ] Accessibility rules listed
+- [ ] Homepage humanity check: real copy, real academic context, no template feel
