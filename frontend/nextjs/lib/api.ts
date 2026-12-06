@@ -62,8 +62,10 @@ export function apiErrorMessage(err: unknown): string {
     }
   }
   if (err instanceof TypeError && /fetch|Failed to fetch/.test(err.message ?? "")) {
+    console.error("[ABNT] Erro de rede/fetch ao chamar backend:", err);
     return `Não foi possível alcançar o backend em ${API_BASE}. Verifique se o FastAPI está rodando.`;
   }
+  console.error("[ABNT] Erro inesperado ao comunicar com o backend:", err);
   return "Erro inesperado ao comunicar com o backend. Tente novamente.";
 }
 
