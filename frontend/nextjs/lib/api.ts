@@ -4,7 +4,16 @@
 
 import type { FormatRequest, FormatResponse, LintResponse } from "./contract";
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE as string | undefined) ?? "http://localhost:8000";
+function getDefaultApiBase(): string {
+  // No navegador, detecta o host atual para funcionar em qualquer máquina/IP
+  if (typeof window !== "undefined" && window.location) {
+    return `http://${window.location.hostname}:8000`;
+  }
+  // Fallback para SSR / Node
+  return (process.env.NEXT_PUBLIC_API_BASE as string | undefined) ?? "http://localhost:8000";
+}
+
+export const API_BASE = getDefaultApiBase();
 
 export class AbntApiError extends Error {
   readonly status: number;
