@@ -38,7 +38,7 @@ const ABNT_TABLE_STYLE = {
 
 export async function extractDocxHtml(file: File): Promise<MammothExtract> {
   const arrayBuffer = await file.arrayBuffer();
-  const result = await mammoth.convertToHtml({ buffer: arrayBuffer as any });
+  const result = await mammoth.convertToHtml({ arrayBuffer });
   return {
     html: result.value,
     messages: (result.messages ?? []).map((m) => String(m.message ?? m)),
