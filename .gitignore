@@ -49,3 +49,6 @@ htmlcov/
 # Playwright
 frontend/nextjs/test-results/
 frontend/nextjs/playwright-report/
+
+# Saídas geradas pelo backend
+backend/fastapi/output/*.docx
