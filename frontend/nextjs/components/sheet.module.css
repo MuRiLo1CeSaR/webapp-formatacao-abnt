@@ -20,9 +20,10 @@
   /* Fonte do documento, não do produto: a folha simula a saída em Word. */
   font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
   background-color: var(--sheet);
-  border: var(--border-hairline);
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius-none);
-  box-shadow: var(--shadow-paper);
+  box-shadow: 0 1px 2px oklch(21.1% 0.005 67.6 / 0.04),
+    0 12px 28px -20px oklch(21.1% 0.005 67.6 / 0.28);
 }
 
 /* Guias de margem: a norma fica visível na amostra. */

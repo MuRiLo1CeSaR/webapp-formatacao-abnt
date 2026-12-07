@@ -112,7 +112,7 @@ export function MetadataForm({ document, onChange }: MetadataFormProps) {
       <section className={styles.group}>
         <h3 className={styles.groupTitle}>Autoria</h3>
         <div className={styles.grid}>
-          <Field label="Autor" htmlFor={`${uid}-author`} span={3} required>
+          <Field label="Autor" htmlFor={`${uid}-author`} span={4} required>
             <input
               id={`${uid}-author`}
               className={styles.input}
@@ -126,7 +126,7 @@ export function MetadataForm({ document, onChange }: MetadataFormProps) {
             />
           </Field>
 
-          <Field label="Matrícula" htmlFor={`${uid}-registration`} span={3}>
+          <Field label="Matrícula" htmlFor={`${uid}-registration`} span={2}>
             <input
               id={`${uid}-registration`}
               className={styles.input}
@@ -160,7 +160,7 @@ export function MetadataForm({ document, onChange }: MetadataFormProps) {
           <Field
             label="Instituição"
             htmlFor={`${uid}-institution`}
-            span={3}
+            span={4}
             required
           >
             <input
@@ -176,7 +176,7 @@ export function MetadataForm({ document, onChange }: MetadataFormProps) {
             />
           </Field>
 
-          <Field label="Curso" htmlFor={`${uid}-course`} span={3} required>
+          <Field label="Curso" htmlFor={`${uid}-course`} span={2} required>
             <input
               id={`${uid}-course`}
               className={styles.input}

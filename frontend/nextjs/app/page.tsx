@@ -68,8 +68,6 @@ export default function EditorPage() {
     checkApi();
   }, [checkApi]);
 
-  // Ao terminar a revisão ou a geração, o resultado pode ficar abaixo da
-  // dobra: leva o foco para a mesa de trabalho.
   useEffect(() => {
     if (step === "lint" || step === "done") {
       deskRef.current?.focus({ preventScroll: true });
@@ -79,7 +77,6 @@ export default function EditorPage() {
 
   const clearError = useCallback(() => setApiError(null), []);
 
-  // O .docx é extraído no navegador (Mammoth.js); só o texto estruturado sai.
   const handleFile = useCallback(async (nextFile: File) => {
     setFile(nextFile);
     setDraft(null);
@@ -193,10 +190,10 @@ export default function EditorPage() {
           <BrandMark className={styles.brandMark} />
           <span className={styles.brandText}>
             <span className={styles.brandName}>ABNT Editorial</span>
-            <span className={styles.brandSub}>TCC, dissertação e artigo</span>
+            <span className={styles.brandSub}>revisão de formatação</span>
           </span>
         </div>
-        <p className={styles.norms}>Normas NBR 14724 · 10520 · 6027</p>
+        <p className={styles.norms}>NBR 14724 · 10520 · 6027</p>
       </header>
 
       {file ? (
@@ -217,9 +214,7 @@ export default function EditorPage() {
         status={apiError?.status}
       />
 
-      <div
-        className={`${styles.workspace}${file ? ` ${styles.workspaceWithBar}` : ""}`}
-      >
+      <div className={styles.workspace}>
         <aside className={styles.controls} aria-label="Documento e dados">
           <ol className={styles.steps} aria-label="Etapas">
             {STEPS.map((label, index) => (
@@ -240,18 +235,15 @@ export default function EditorPage() {
           </ol>
 
           {!file ? (
-            <Dropzone
-              accept=".docx"
-              onFileChange={handleFile}
-              disabled={linting || formatting}
-            />
-          ) : null}
-
-          {!file ? (
             <>
+              <Dropzone
+                accept=".docx"
+                onFileChange={handleFile}
+                disabled={linting || formatting}
+              />
               <PrivacySeal />
               <div className={styles.scope}>
-                <h2 className={styles.scopeTitle}>O que a revisão confere</h2>
+                <p className={styles.scopeTitle}>O que a revisão confere</p>
                 <dl className={styles.scopeList}>
                   <div className={styles.scopeRow}>
                     <dt>Apresentação</dt>
@@ -321,10 +313,9 @@ export default function EditorPage() {
               <div className={styles.caption}>
                 <p className={styles.captionTitle}>Amostra de saída</p>
                 <p className={styles.captionText}>
-                  Página no padrão NBR 14724: 3 cm nas margens superior e
-                  esquerda, 2 cm na inferior e na direita, entrelinha 1,5,
-                  corpo de 12 pt e recuo de 1,5 cm. Envie seu .docx para ver a
-                  sua folha aqui.
+                  Página no padrão NBR 14724: margens 3 cm (superior e esquerda)
+                  e 2 cm (inferior e direita), entrelinha 1,5, corpo 12 pt e
+                  recuo de 1,5 cm. Envie seu .docx para ver a sua folha aqui.
                 </p>
               </div>
               <div className={styles.specimenFigure}>
