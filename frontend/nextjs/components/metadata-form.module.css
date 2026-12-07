@@ -108,8 +108,7 @@
   background-color: var(--surface);
   border: var(--border-hairline);
   border-radius: var(--radius-xs);
-  transition: var(--transition-colors),
-    box-shadow var(--duration-hover) var(--ease-out);
+  transition: var(--transition-colors);
 }
 
 .input::placeholder,
