@@ -110,6 +110,7 @@ export default function EditorPage() {
     if (missing.length > 0) {
       setApiError({
         message: `Faltam dados da capa: ${missing.join(", ")}. Preencha e confira de novo.`,
+        status: 422,
       });
       return;
     }
@@ -235,7 +236,7 @@ export default function EditorPage() {
                   </div>
                   <div className={styles.scopeRow}>
                     <dt>Estrutura</dt>
-                    <dd>ordem das seções preliminares · NBR 6027</dd>
+                    <dd>ordem das seções preliminares</dd>
                   </div>
                 </dl>
               </div>
@@ -376,8 +377,8 @@ export default function EditorPage() {
       <footer className={styles.footer}>
         <span>ABNT Editorial</span>
         <span>
-          Normas verificadas: NBR 14724 (apresentação), NBR 10520 (citações)
-          e NBR 6027 (seções preliminares).
+          Normas de referência: NBR 14724 (apresentação e estrutura), NBR 10520
+          (citações) e NBR 6027 (sumário).
         </span>
       </footer>
     </main>

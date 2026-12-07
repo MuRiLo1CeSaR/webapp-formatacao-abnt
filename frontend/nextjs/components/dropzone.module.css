@@ -19,7 +19,7 @@
   padding: var(--space-5);
   text-align: left;
   color: var(--text);
-  background-color: var(--surface);
+  background-color: var(--bg);
   border: var(--border-dashed);
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -28,7 +28,7 @@
 }
 
 .root[data-state="hover"] .zone {
-  background-color: var(--paper-0);
+  background-color: var(--surface);
   border-color: var(--line-strong);
 }
 
@@ -108,7 +108,7 @@
   font-weight: var(--weight-medium);
   line-height: 1.2;
   color: var(--ink);
-  background-color: var(--paper-0);
+  background-color: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-xs);
   transition: var(--transition-colors);

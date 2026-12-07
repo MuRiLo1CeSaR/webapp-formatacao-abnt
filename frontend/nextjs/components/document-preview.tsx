@@ -45,7 +45,10 @@ export function DocumentPreview({
       <div className={styles.sheets}>
         {document.sections.map((section, index) => (
           <div className={sheet.frame} key={`${section.type}-${index}`}>
-            <div className={sheet.sheet}>
+            <div
+              className={sheet.sheet}
+              style={{ fontFamily: formatting.font.family }}
+            >
               {stamped && index === firstBodyIndex ? (
                 <span className={styles.stamp} aria-hidden="true">
                   Conferido

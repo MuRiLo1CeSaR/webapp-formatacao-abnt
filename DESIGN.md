@@ -105,7 +105,7 @@ Sem cantos arredondados em tudo, sem `rounded-full` em badges.
 
 - Grade de trabalho: `minmax(0, 408px) minmax(0, 1fr)`, intervalo de 48 px. A coluna estreita é a margem de controles; a larga é a mesa.
 - Cabeçalho de 64 px, filete inferior, sem navegação de marketing.
-- Trilha de passos na coluna de controles: **1 Documento · 2 Dados · 3 Revisão · 4 Arquivo**, com o passo atual em tinta e os demais em `--faint`. Números em Newsreader itálico. Sem pílulas, sem barra de progresso.
+- Trilha de passos na coluna de controles: **1 Documento · 2 Dados · 3 Revisão · 4 Baixar**, com o passo atual em tinta e os demais em `--muted` (não `--faint`: aos 12 px o texto precisa de 4,5:1). Números em Newsreader itálico. Sem pílulas, sem barra de progresso.
 - Uma única camada de contenção por bloco: a superfície tem borda *ou* sombra, nunca as duas; nenhum card dentro de card.
 - Estado inicial: uma folha A4 real (capa + início de introdução) como amostra do produto, com guias de margem 3 cm / 2 cm marcadas. É o "hero": conteúdo concreto, altura definida pelo conteúdo, sem frase centralizada com CTA.
 - Formulário em grade de 6 colunas: título e subtítulo ocupam a linha inteira; os demais campos formam pares 3 + 3 (autor/matrícula, instituição/curso, cidade/ano, grau/tipo). Em telas ≤ 640 px tudo vira coluna única.
@@ -162,7 +162,7 @@ Sem slogans "não é X, é Y", sem "potencialize/revolucione/robusto", sem emoji
 
 - Rótulos associados por `htmlFor`/`id` em todos os campos.
 - Foco visível: contorno de 2 px em `--accent` com offset de 2 px; nenhum `outline: none` sem substituto.
-- Alvos de toque ≥ 44×44 px (ícones podem ser 16 px, a área clicável não).
+- Alvos de toque ≥ 44×44 px (ícones podem ser 16 px, a área clicável não). Exceção única: link inline dentro de frase — a WCAG 2.5.8 isenta alvos em linha; ainda assim recebe padding vertical para ampliar a área.
 - Cor nunca é o único diferenciador: severidade sempre tem rótulo textual ("Erro", "Aviso").
 - Um `<h1>` por página (visualmente oculto no editor), hierarquia `h1 → h2 → h3` sequencial.
 - `aria-current="step"` na trilha de passos; `aria-live` na lista de revisão e no status do dropzone.
@@ -195,7 +195,7 @@ Sem slogans "não é X, é Y", sem "potencialize/revolucione/robusto", sem emoji
 | Rótulos de formulário | 0 campos sem rótulo associado |
 | Hierarquia de títulos | 1 `h1`, nenhum salto de nível |
 | Overflow horizontal | 0 px em 390, 900 e 1440 px |
-| Alvos de toque | todos ≥ 44 px; exceção única: o `input[type=file]` visualmente oculto |
+| Alvos de toque | todos ≥ 44 px; exceções: o `input[type=file]` visualmente oculto e o link inline "verifique de novo" (isento pela WCAG 2.5.8) |
 | Links mortos / `href="#"` | 0 |
 | Movimento reduzido | `transform` sai das transições; opacidade e cor permanecem em 120 ms |
 | Foco por teclado | primeiro Tab alcança o dropzone com contorno de 2 px |
@@ -203,3 +203,4 @@ Sem slogans "não é X, é Y", sem "potencialize/revolucione/robusto", sem emoji
 | Testes de backend | 48/48 |
 | E2E | fluxo completo upload → revisão → geração → download, com auditoria de que só JSON trafega |
 | Build de produção | conclui sem erro |
+| Revisão independente (OpenCode) | 10 achados: 8 corrigidos e verificados; 2 viraram decisão registrada (link inline isento; passo "Baixar" e cor `--muted`) |

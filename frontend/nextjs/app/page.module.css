@@ -83,14 +83,6 @@
   min-width: 0;
 }
 
-@media (min-width: 981px) {
-  .controls {
-    position: sticky;
-    top: var(--space-5);
-    align-self: start;
-  }
-}
-
 /* Trilha de passos -------------------------------------------------------- */
 
 .steps {
@@ -134,7 +126,6 @@
 
 .step[data-state="done"] {
   color: var(--muted);
-  opacity: 0.85;
 }
 
 /* Mesa -------------------------------------------------------------------- */
