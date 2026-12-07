@@ -69,6 +69,16 @@ export function IconArrowRight(props: IconProps) {
   );
 }
 
+/** Documento: folha A4 com o canto superior direito dobrado. */
+export function IconDocument(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V7.5L14 3.5Z" />
+      <path d="M14 3.5V7.5H18" />
+    </Icon>
+  );
+}
+
 /** Marca: uma folha com a margem de 3 cm marcada e três linhas de texto. */
 export function BrandMark(props: IconProps) {
   return (

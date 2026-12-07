@@ -50,12 +50,20 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-xs);
-  transition: var(--transition-colors);
+  transform-origin: center;
+  transition: var(--transition-colors),
+    transform var(--duration-press) var(--ease-out);
 }
 
-.clearButton:hover:not(:disabled) {
-  color: var(--accent);
-  border-color: var(--line);
+@media (hover: hover) and (pointer: fine) {
+  .clearButton:hover:not(:disabled) {
+    color: var(--accent);
+    border-color: var(--line);
+  }
+}
+
+.clearButton:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .clearButton:disabled {
@@ -81,13 +89,13 @@
   padding: var(--space-4) var(--space-3) var(--space-4) var(--space-5);
   border-bottom: var(--border-soft);
   opacity: 1;
-  transform: translateY(0);
+  transform: scale(1);
   transition: opacity var(--duration-enter) var(--ease-out),
     transform var(--duration-enter) var(--ease-out);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(4px);
+    transform: scale(0.95);
   }
 }
 
@@ -172,7 +180,9 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-xs);
-  transition: var(--transition-colors);
+  transform-origin: center;
+  transition: var(--transition-colors),
+    transform var(--duration-press) var(--ease-out);
 }
 
 .dismissButton svg {
@@ -180,13 +190,15 @@
   height: 0.875rem;
 }
 
-.dismissButton:hover {
-  color: var(--ink);
-  border-color: var(--line);
+@media (hover: hover) and (pointer: fine) {
+  .dismissButton:hover {
+    color: var(--ink);
+    border-color: var(--line);
+  }
 }
 
-.dismissButton:active {
-  transform: scale(0.94);
+.dismissButton:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .empty {

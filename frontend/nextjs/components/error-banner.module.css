@@ -31,7 +31,9 @@
   border: 1px solid transparent;
   border-radius: var(--radius-xs);
   opacity: 0.75;
-  transition: var(--transition-colors);
+  transform-origin: center;
+  transition: var(--transition-colors),
+    transform var(--duration-press) var(--ease-out);
 }
 
 .dismiss svg {
@@ -39,9 +41,15 @@
   height: 0.875rem;
 }
 
-.dismiss:hover {
-  opacity: 1;
-  border-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  .dismiss:hover {
+    opacity: 1;
+    border-color: currentColor;
+  }
+}
+
+.dismiss:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .error,

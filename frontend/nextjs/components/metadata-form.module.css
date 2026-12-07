@@ -38,6 +38,26 @@
   row-gap: var(--space-5);
 }
 
+.group {
+  display: grid;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: var(--border-hairline);
+}
+
+.group:first-of-type {
+  border-top: 0;
+}
+
+.groupTitle {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -97,10 +117,12 @@
   color: var(--faint);
 }
 
-.input:hover,
-.select:hover,
-.textarea:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .input:hover,
+  .select:hover,
+  .textarea:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .input:focus,

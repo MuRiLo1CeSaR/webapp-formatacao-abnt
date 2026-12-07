@@ -82,151 +82,179 @@ export function MetadataForm({ document, onChange }: MetadataFormProps) {
         </p>
       </header>
 
-      <div className={styles.grid}>
-        <Field label="Título" htmlFor={`${uid}-title-field`} span={6} required>
-          <textarea
-            id={`${uid}-title-field`}
-            className={styles.textarea}
-            rows={2}
-            value={meta.title ?? ""}
-            onChange={(e) => setField(["metadata", "title"], e.target.value)}
-            placeholder="Ex: Inteligência artificial aplicada ao ensino"
-            required
-          />
-        </Field>
+      <section className={styles.group}>
+        <h3 className={styles.groupTitle}>Identificação</h3>
+        <div className={styles.grid}>
+          <Field label="Título" htmlFor={`${uid}-title-field`} span={6} required>
+            <textarea
+              id={`${uid}-title-field`}
+              className={styles.textarea}
+              rows={2}
+              value={meta.title ?? ""}
+              onChange={(e) => setField(["metadata", "title"], e.target.value)}
+              placeholder="Ex: Inteligência artificial aplicada ao ensino"
+              required
+            />
+          </Field>
 
-        <Field label="Subtítulo" htmlFor={`${uid}-subtitle`} span={6}>
-          <input
-            id={`${uid}-subtitle`}
-            className={styles.input}
-            value={meta.subtitle ?? ""}
-            onChange={(e) => setField(["metadata", "subtitle"], e.target.value)}
-            placeholder="Ex: Um estudo sobre modelos generativos"
-          />
-        </Field>
+          <Field label="Subtítulo" htmlFor={`${uid}-subtitle`} span={6}>
+            <input
+              id={`${uid}-subtitle`}
+              className={styles.input}
+              value={meta.subtitle ?? ""}
+              onChange={(e) => setField(["metadata", "subtitle"], e.target.value)}
+              placeholder="Ex: Um estudo sobre modelos generativos"
+            />
+          </Field>
+        </div>
+      </section>
 
-        <Field label="Autor" htmlFor={`${uid}-author`} span={3} required>
-          <input
-            id={`${uid}-author`}
-            className={styles.input}
-            value={meta.author.name}
-            onChange={(e) =>
-              setField(["metadata", "author", "name"], e.target.value)
-            }
-            placeholder="Ex: Maria da Silva"
-            autoComplete="name"
-            required
-          />
-        </Field>
+      <section className={styles.group}>
+        <h3 className={styles.groupTitle}>Autoria</h3>
+        <div className={styles.grid}>
+          <Field label="Autor" htmlFor={`${uid}-author`} span={3} required>
+            <input
+              id={`${uid}-author`}
+              className={styles.input}
+              value={meta.author.name}
+              onChange={(e) =>
+                setField(["metadata", "author", "name"], e.target.value)
+              }
+              placeholder="Ex: Maria da Silva"
+              autoComplete="name"
+              required
+            />
+          </Field>
 
-        <Field label="Matrícula" htmlFor={`${uid}-registration`} span={3}>
-          <input
-            id={`${uid}-registration`}
-            className={styles.input}
-            value={meta.author.registration ?? ""}
-            onChange={(e) =>
-              setField(["metadata", "author", "registration"], e.target.value)
-            }
-            inputMode="numeric"
-          />
-        </Field>
+          <Field label="Matrícula" htmlFor={`${uid}-registration`} span={3}>
+            <input
+              id={`${uid}-registration`}
+              className={styles.input}
+              value={meta.author.registration ?? ""}
+              onChange={(e) =>
+                setField(["metadata", "author", "registration"], e.target.value)
+              }
+              inputMode="numeric"
+            />
+          </Field>
 
-        <Field label="Instituição" htmlFor={`${uid}-institution`} span={3} required>
-          <input
-            id={`${uid}-institution`}
-            className={styles.input}
-            value={meta.institution}
-            onChange={(e) =>
-              setField(["metadata", "institution"], e.target.value)
-            }
-            placeholder="Ex: Universidade Federal"
-            autoComplete="organization"
-            required
-          />
-        </Field>
+          <Field label="E-mail do autor" htmlFor={`${uid}-email`} span={6}>
+            <input
+              id={`${uid}-email`}
+              className={styles.input}
+              type="email"
+              value={meta.author.email ?? ""}
+              onChange={(e) =>
+                setField(["metadata", "author", "email"], e.target.value)
+              }
+              autoComplete="email"
+              placeholder="Opcional, para contato"
+            />
+          </Field>
+        </div>
+      </section>
 
-        <Field label="Curso" htmlFor={`${uid}-course`} span={3} required>
-          <input
-            id={`${uid}-course`}
-            className={styles.input}
-            value={meta.course}
-            onChange={(e) => setField(["metadata", "course"], e.target.value)}
-            placeholder="Ex: Engenharia de Computação"
-            required
-          />
-        </Field>
-
-        <Field label="Grau" htmlFor={`${uid}-degree`} span={3}>
-          <input
-            id={`${uid}-degree`}
-            className={styles.input}
-            value={meta.degree ?? ""}
-            onChange={(e) => setField(["metadata", "degree"], e.target.value)}
-            placeholder="Ex: Graduação"
-          />
-        </Field>
-
-        <Field label="Tipo de trabalho" htmlFor={`${uid}-work-type`} span={3} required>
-          <select
-            id={`${uid}-work-type`}
-            className={styles.select}
-            value={meta.workType}
-            onChange={(e) =>
-              setField(["metadata", "workType"], e.target.value as WorkType)
-            }
+      <section className={styles.group}>
+        <h3 className={styles.groupTitle}>Instituição</h3>
+        <div className={styles.grid}>
+          <Field
+            label="Instituição"
+            htmlFor={`${uid}-institution`}
+            span={3}
             required
           >
-            {Object.entries(WORK_TYPE_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </Field>
+            <input
+              id={`${uid}-institution`}
+              className={styles.input}
+              value={meta.institution}
+              onChange={(e) =>
+                setField(["metadata", "institution"], e.target.value)
+              }
+              placeholder="Ex: Universidade Federal"
+              autoComplete="organization"
+              required
+            />
+          </Field>
 
-        <Field label="Cidade" htmlFor={`${uid}-city`} span={3}>
-          <input
-            id={`${uid}-city`}
-            className={styles.input}
-            value={meta.city ?? ""}
-            onChange={(e) => setField(["metadata", "city"], e.target.value)}
-            placeholder="Ex: São Paulo"
-            autoComplete="address-level2"
-          />
-        </Field>
+          <Field label="Curso" htmlFor={`${uid}-course`} span={3} required>
+            <input
+              id={`${uid}-course`}
+              className={styles.input}
+              value={meta.course}
+              onChange={(e) => setField(["metadata", "course"], e.target.value)}
+              placeholder="Ex: Engenharia de Computação"
+              required
+            />
+          </Field>
 
-        <Field label="Ano" htmlFor={`${uid}-year`} span={3}>
-          <input
-            id={`${uid}-year`}
-            className={styles.input}
-            type="number"
-            min={1900}
-            max={2100}
-            value={meta.year ?? ""}
-            onChange={(e) =>
-              setField(
-                ["metadata", "year"],
-                e.target.value === "" ? undefined : Number(e.target.value),
-              )
-            }
-            placeholder="2026"
-          />
-        </Field>
+          <Field label="Grau" htmlFor={`${uid}-degree`} span={3}>
+            <input
+              id={`${uid}-degree`}
+              className={styles.input}
+              value={meta.degree ?? ""}
+              onChange={(e) => setField(["metadata", "degree"], e.target.value)}
+              placeholder="Ex: Graduação"
+            />
+          </Field>
 
-        <Field label="E-mail do autor" htmlFor={`${uid}-email`} span={6}>
-          <input
-            id={`${uid}-email`}
-            className={styles.input}
-            type="email"
-            value={meta.author.email ?? ""}
-            onChange={(e) =>
-              setField(["metadata", "author", "email"], e.target.value)
-            }
-            autoComplete="email"
-            placeholder="Opcional, para contato"
-          />
-        </Field>
-      </div>
+          <Field
+            label="Tipo de trabalho"
+            htmlFor={`${uid}-work-type`}
+            span={3}
+            required
+          >
+            <select
+              id={`${uid}-work-type`}
+              className={styles.select}
+              value={meta.workType}
+              onChange={(e) =>
+                setField(["metadata", "workType"], e.target.value as WorkType)
+              }
+              required
+            >
+              {Object.entries(WORK_TYPE_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+      </section>
+
+      <section className={styles.group}>
+        <h3 className={styles.groupTitle}>Publicação</h3>
+        <div className={styles.grid}>
+          <Field label="Cidade" htmlFor={`${uid}-city`} span={3}>
+            <input
+              id={`${uid}-city`}
+              className={styles.input}
+              value={meta.city ?? ""}
+              onChange={(e) => setField(["metadata", "city"], e.target.value)}
+              placeholder="Ex: São Paulo"
+              autoComplete="address-level2"
+            />
+          </Field>
+
+          <Field label="Ano" htmlFor={`${uid}-year`} span={3}>
+            <input
+              id={`${uid}-year`}
+              className={styles.input}
+              type="number"
+              min={1900}
+              max={2100}
+              value={meta.year ?? ""}
+              onChange={(e) =>
+                setField(
+                  ["metadata", "year"],
+                  e.target.value === "" ? undefined : Number(e.target.value),
+                )
+              }
+              placeholder="2026"
+            />
+          </Field>
+        </div>
+      </section>
 
       <section className={styles.formatting} aria-labelledby={`${uid}-fmt`}>
         <h3 className={styles.formattingTitle} id={`${uid}-fmt`}>

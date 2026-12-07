@@ -3,6 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Dropzone } from "../components/dropzone";
+import {
+  DocumentBar,
+  type DocumentBarStatus,
+} from "../components/document-bar";
 import { LinterPanel } from "../components/linter-panel";
 import { PrivacySeal } from "../components/privacy-seal";
 import { EditorialButton } from "../components/editorial-button";
@@ -171,6 +175,15 @@ export default function EditorPage() {
   const clean = Boolean(lintResult?.valid) && linterItems.length === 0;
   const current = stepIndex(step);
 
+  const documentStatus: DocumentBarStatus =
+    step === "lint"
+      ? clean
+        ? { label: "Conferido", tone: "success" }
+        : { label: "Revisão pendente", tone: "warn" }
+      : step === "done"
+        ? { label: "Pronto", tone: "success" }
+        : { label: "Rascunho", tone: "accent" };
+
   return (
     <main className={styles.root}>
       <h1 className="visually-hidden">Formatar documento pelas normas ABNT</h1>
@@ -186,13 +199,27 @@ export default function EditorPage() {
         <p className={styles.norms}>Normas NBR 14724 · 10520 · 6027</p>
       </header>
 
+      {file ? (
+        <div className={styles.documentBarWrap}>
+          <DocumentBar
+            fileName={file.name}
+            fileSize={file.size}
+            status={documentStatus}
+            onReplace={handleFile}
+            onRemove={handleReset}
+          />
+        </div>
+      ) : null}
+
       <ErrorBanner
         message={apiError?.message ?? null}
         onDismiss={clearError}
         status={apiError?.status}
       />
 
-      <div className={styles.workspace}>
+      <div
+        className={`${styles.workspace}${file ? ` ${styles.workspaceWithBar}` : ""}`}
+      >
         <aside className={styles.controls} aria-label="Documento e dados">
           <ol className={styles.steps} aria-label="Etapas">
             {STEPS.map((label, index) => (
@@ -212,13 +239,13 @@ export default function EditorPage() {
             ))}
           </ol>
 
-          <Dropzone
-            accept=".docx"
-            file={file}
-            onFileChange={handleFile}
-            onClear={handleReset}
-            disabled={linting || formatting}
-          />
+          {!file ? (
+            <Dropzone
+              accept=".docx"
+              onFileChange={handleFile}
+              disabled={linting || formatting}
+            />
+          ) : null}
 
           {!file ? (
             <>

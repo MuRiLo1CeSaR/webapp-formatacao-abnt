@@ -208,11 +208,11 @@
 
 @keyframes stamp-in {
   from {
-    clip-path: inset(0 100% 0 0);
     opacity: 0;
+    transform: rotate(-4deg) scale(0.95);
   }
   to {
-    clip-path: inset(0 0 0 0);
     opacity: 0.88;
+    transform: rotate(-4deg) scale(1);
   }
 }

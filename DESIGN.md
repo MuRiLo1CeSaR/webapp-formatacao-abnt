@@ -204,3 +204,4 @@ Sem slogans "não é X, é Y", sem "potencialize/revolucione/robusto", sem emoji
 | E2E | fluxo completo upload → revisão → geração → download, com auditoria de que só JSON trafega |
 | Build de produção | conclui sem erro |
 | Revisão independente (OpenCode) | 10 achados: 8 corrigidos e verificados; 2 viraram decisão registrada (link inline isento; passo "Baixar" e cor `--muted`) |
+| Modelo de IA | Nemotron 3 Ultra (free) · OpenRouter · `nvidia/nemotron-3-ultra-550b-a55b:free` · ativo para planejamento, implementação e revisão (contexto separado) |

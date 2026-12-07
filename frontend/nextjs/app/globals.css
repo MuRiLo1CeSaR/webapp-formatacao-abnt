@@ -21,6 +21,8 @@ html {
 
 body {
   min-height: 100vh;
+  max-width: 65ch;
+  margin-inline: auto;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -73,8 +75,10 @@ a {
   transition: var(--transition-colors);
 }
 
-a:hover {
-  color: var(--accent-hover);
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--accent-hover);
+  }
 }
 
 button,
@@ -150,7 +154,7 @@ samp {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-property: opacity, color, background-color, border-color !important;
+    transition-property: opacity, transform !important;
     transition-duration: 120ms !important;
   }
 }

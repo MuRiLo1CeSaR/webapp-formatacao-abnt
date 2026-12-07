@@ -76,6 +76,16 @@
   padding-block: var(--space-8) var(--space-10);
 }
 
+.workspace.workspaceWithBar {
+  padding-top: 32px;
+}
+
+.documentBarWrap {
+  width: 100%;
+  max-width: var(--width-page);
+  margin-inline: auto;
+}
+
 .controls {
   display: flex;
   flex-direction: column;
@@ -144,6 +154,7 @@
   gap: var(--space-4);
   width: 100%;
   min-width: 0;
+  overflow-x: clip;
 }
 
 .caption {
@@ -155,9 +166,25 @@
 }
 
 .specimenFigure {
+  position: relative;
   width: 100%;
   max-width: 560px;
   margin-inline: auto;
+}
+
+.specimenFigure::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  background: var(--paper-300);
+  border: var(--border-hairline);
+  transform: translate(8px, 12px) rotate(0.35deg);
+}
+
+.specimenFigure > * {
+  position: relative;
+  z-index: 1;
 }
 
 .captionTitle {
