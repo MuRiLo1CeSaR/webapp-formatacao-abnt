@@ -2,6 +2,15 @@
   display: grid;
   gap: var(--space-3);
   min-width: 0;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--duration-enter) var(--ease-out),
+    transform var(--duration-enter) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 .fileName {

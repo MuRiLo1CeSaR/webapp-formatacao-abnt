@@ -60,7 +60,7 @@
 
 .norms {
   flex: none;
-  font-size: var(--text-xs);
+  font-size: var(--text-2xs);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -74,6 +74,7 @@
   max-width: var(--width-page);
   margin-inline: auto;
   padding-block: var(--space-8) var(--space-10);
+  container-type: inline-size;
 }
 
 .workspace.workspaceWithBar {
@@ -200,6 +201,7 @@
   line-height: var(--leading-normal);
   color: var(--muted);
   text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 /* Escopo da revisão ------------------------------------------------------- */
@@ -296,6 +298,7 @@
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* Rodapé ------------------------------------------------------------------ */
@@ -324,6 +327,13 @@
 
   .desk {
     gap: var(--space-5);
+  }
+}
+
+@container (max-width: 640px) {
+  .workspace {
+    gap: var(--space-7);
+    padding-block: var(--space-6) var(--space-8);
   }
 }
 

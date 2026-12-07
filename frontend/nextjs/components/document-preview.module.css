@@ -52,7 +52,7 @@
   text-align: justify;
   text-indent: 7.143cqw; /* 1,5 cm */
   hyphens: auto;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .heading {

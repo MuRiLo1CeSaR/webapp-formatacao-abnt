@@ -73,7 +73,7 @@
   --weight-medium: 500;
   --weight-semibold: 600;
 
-  --tracking-tight: -0.012em;
+  --tracking-tight: -0.02em;
   --tracking-normal: 0;
   --tracking-wide: 0.05em;
 
@@ -111,7 +111,7 @@
   /* Layout -------------------------------------------------------------- */
   --width-page: 1200px;
   --width-controls: 408px;
-  --width-prose: 68ch;
+  --width-prose: 65ch;
   --header-height: 64px;
 
   /* Movimento ----------------------------------------------------------- */

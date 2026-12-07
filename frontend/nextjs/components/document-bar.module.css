@@ -100,12 +100,15 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-xs);
-  transition: var(--transition-colors);
+  transition: var(--transition-colors),
+    transform var(--duration-press) var(--ease-out);
 }
 
-.actionButton:hover {
-  color: var(--accent);
-  border-color: var(--line);
+@media (hover: hover) and (pointer: fine) {
+  .actionButton:hover {
+    color: var(--accent);
+    border-color: var(--line);
+  }
 }
 
 .actionButton:active {

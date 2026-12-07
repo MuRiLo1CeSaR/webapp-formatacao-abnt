@@ -1,9 +1,9 @@
 .seal {
-  display: flex;
-  align-items: flex-start;
+  display: inline-flex;
+  align-items: center;
   gap: var(--space-2);
   max-width: 42ch;
-  padding-top: var(--space-3);
+  padding: var(--space-3) 0 var(--space-4);
   font-size: var(--text-xs);
   line-height: var(--leading-normal);
   color: var(--muted);
@@ -12,11 +12,12 @@
 
 .icon {
   flex: none;
-  margin-top: 0.1rem;
-  color: var(--faint);
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent-soft);
 }
 
 .icon svg {
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 1rem;
+  height: 1rem;
 }
