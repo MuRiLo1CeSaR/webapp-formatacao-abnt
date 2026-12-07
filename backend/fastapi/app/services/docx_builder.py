@@ -376,33 +376,30 @@ def build_docx(request: FormatRequest) -> Tuple[BytesIO, str]:
     if request.options and request.options.generateCoverPage:
         cover_sections = [s for s in request.document.sections if s.type == "cover"]
         if cover_sections:
-            cover = cover_sections[0]
-            # Titulo da obra (centralizado, espacamento 1.5)
-            p = doc.add_paragraph(meta.title)
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            for run in p.runs:
-                run.font.size = Pt(16)
-                run.font.bold = True
-                run.font.name = formatting.font.family if formatting.font else "Arial"
+            # Capa NBR 14724: instituição, curso, autor, título, cidade/ano.
+            def _centered(text: str, size: int, bold: bool = False):
+                p = doc.add_paragraph(text)
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                for run in p.runs:
+                    run.font.size = Pt(size)
+                    run.font.bold = bold
+                    run.font.name = (
+                        formatting.font.family if formatting.font else "Arial"
+                    )
+                return p
+
+            _centered(meta.institution, 12)
+            _centered(f"{meta.course} - {meta.degree or ''}".strip(" -"), 12)
             doc.add_paragraph()
-            p2 = doc.add_paragraph(meta.subtitle or "")
-            p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            for run in p2.runs:
-                run.font.size = Pt(14)
-                run.font.name = formatting.font.family if formatting.font else "Arial"
+            _centered(meta.author.name, 12)
             doc.add_paragraph()
-            p3 = doc.add_paragraph(meta.author.name)
-            p3.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p4 = doc.add_paragraph(meta.institution)
-            p4.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p5 = doc.add_paragraph(f"{meta.course} - {meta.degree or ''}".strip(" -"))
-            p5.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p6 = doc.add_paragraph(f"{meta.city or ''} - {meta.year or ''}")
-            p6.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            for pgh in (p3, p4, p5, p6):
-                for run in pgh.runs:
-                    run.font.size = Pt(12)
-                    run.font.name = formatting.font.family if formatting.font else "Arial"
+            _centered(meta.title, 16, bold=True)
+            if meta.subtitle:
+                _centered(meta.subtitle, 14)
+            doc.add_paragraph()
+            doc.add_paragraph()
+            city_year = ", ".join(str(v) for v in (meta.city, meta.year) if v)
+            _centered(city_year, 12)
             doc.add_page_break()
 
     # Renderiza todas as secoes
@@ -412,10 +409,10 @@ def build_docx(request: FormatRequest) -> Tuple[BytesIO, str]:
         if section_def.startOnNewPage:
             doc.add_page_break()
 
-        # Titulo da secao (quando houver)
+        # Titulo da secao (quando houver): alinhado a esquerda, em caixa alta.
         if section_def.title:
-            p = doc.add_paragraph(section_def.title)
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p = doc.add_paragraph(section_def.title.upper())
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             for run in p.runs:
                 run.font.bold = True
                 run.font.size = Pt(formatting.font.size if formatting.font else ABNT_FONT_SIZE_DEFAULT)
