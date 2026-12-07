@@ -21,8 +21,7 @@ html {
 
 body {
   min-height: 100vh;
-  max-width: 65ch;
-  margin-inline: auto;
+  margin: 0;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -146,7 +145,7 @@ samp {
   font-variant-numeric: tabular-nums;
 }
 
-/* Movimento reduzido: some com deslocamento, mantém opacidade e cor. */
+/* Movimento reduzido: remove transformações, mantém opacidade em 120ms. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -154,7 +153,11 @@ samp {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-property: opacity, transform !important;
     transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  * {
+    transform: none !important;
   }
 }

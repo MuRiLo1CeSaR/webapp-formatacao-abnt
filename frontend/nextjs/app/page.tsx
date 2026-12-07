@@ -403,9 +403,9 @@ export default function EditorPage() {
 
       <footer className={styles.footer}>
         <span>ABNT Editorial</span>
-        <span>
-          Normas de referência: NBR 14724 (apresentação e estrutura), NBR 10520
-          (citações) e NBR 6027 (sumário).
+        <span className={styles.footerNote}>
+          Referência: NBR 14724 (apresentação e estrutura), NBR 10520 (citações)
+          e NBR 6027 (sumário).
         </span>
       </footer>
     </main>

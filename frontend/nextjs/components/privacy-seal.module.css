@@ -14,7 +14,7 @@
   flex: none;
   width: 1rem;
   height: 1rem;
-  color: var(--accent-soft);
+  color: var(--muted);
 }
 
 .icon svg {
