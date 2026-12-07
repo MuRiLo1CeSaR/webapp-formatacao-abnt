@@ -6,7 +6,9 @@ import { LinterPanel } from "../../components/linter-panel";
 describe("LinterPanel", () => {
   it("mostra estado vazio quando nao ha avisos", () => {
     render(<LinterPanel items={[]} />);
-    expect(screen.getByText(/nenhum aviso no momento/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Nada fora da norma nas regras verificadas/i)
+    ).toBeInTheDocument();
   });
 
   it("lista os avisos com regra e severidade", () => {
@@ -42,12 +44,12 @@ describe("LinterPanel", () => {
       <LinterPanel items={items} onDismiss={onDismiss} onClear={onClear} />
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Dispensar aviso: Aviso um/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Dispensar: Aviso um/ }));
     expect(screen.queryByText(/Aviso um/)).not.toBeInTheDocument();
     expect(screen.getByText(/Aviso dois/)).toBeInTheDocument();
     expect(onDismiss).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("button", { name: /Limpar todos/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Dispensar todos/ }));
     expect(screen.queryByText(/Aviso dois/)).not.toBeInTheDocument();
     expect(onClear).toHaveBeenCalledTimes(1);
   });

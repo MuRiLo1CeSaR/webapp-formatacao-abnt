@@ -1,7 +1,7 @@
 @import "./design-tokens.css";
 
 /* ==========================================================================
-   Global reset and editorial base
+   Base — reset e tipografia editorial
    ========================================================================== */
 
 *,
@@ -17,13 +17,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   font-weight: var(--weight-regular);
@@ -40,31 +39,26 @@ h4,
 h5,
 h6 {
   font-family: var(--font-serif);
-  color: var(--color-ink);
-  font-weight: var(--weight-semibold);
+  color: var(--ink);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--text-3xl);
-}
-
-h2 {
   font-size: var(--text-2xl);
 }
 
-h3 {
+h2 {
   font-size: var(--text-xl);
 }
 
-h4 {
+h3 {
   font-size: var(--text-lg);
 }
 
-h5,
-h6 {
+h4 {
   font-size: var(--text-md);
 }
 
@@ -73,14 +67,14 @@ p {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
   transition: var(--transition-colors);
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  color: var(--accent-hover);
 }
 
 button,
@@ -113,25 +107,24 @@ hr {
 code,
 kbd,
 samp {
-  font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background-color: var(--color-accent-soft);
-  color: var(--color-ink);
+  background-color: var(--accent-soft);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 :focus:not(:focus-visible) {
   outline: none;
 }
 
-/* Utility used by controls that need a visual label for assistive tech only. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -144,17 +137,20 @@ samp {
   border: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+/* Números sempre alinhados em coluna. */
+[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
 
+/* Movimento reduzido: some com deslocamento, mantém opacidade e cor. */
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 120ms !important;
   }
 }

@@ -188,7 +188,15 @@ export function htmlToFormatRequest(
   const dom = new DOMParser().parseFromString(html, "text/html");
   const blocks = nodeToBlocks(dom.body);
 
-  const titleFromDoc = blocks.find((b) => b.kind === "heading")?.text || "";
+  const firstHeading = blocks.find((b) => b.kind === "heading");
+  const titleFromDoc = firstHeading?.text || "";
+
+  // O título da seção já é impresso pelo gerador; repetir o mesmo heading
+  // como primeiro bloco duplicaria a linha na folha.
+  const bodyBlocks =
+    firstHeading && firstHeading.text === titleFromDoc
+      ? blocks.filter((block) => block !== firstHeading)
+      : blocks;
 
   const document: AbntDocument = {
     metadata: {
@@ -209,7 +217,13 @@ export function htmlToFormatRequest(
       spaceBeforeParagraph: 0,
       spaceAfterParagraph: 0,
     },
-    sections: blocks.length > 0 ? [sectionFromBlocks(titleFromDoc, blocks)] : [],
+    sections:
+      bodyBlocks.length > 0
+        ? [
+            { type: "cover", startOnNewPage: true, blocks: [] },
+            sectionFromBlocks(titleFromDoc, bodyBlocks),
+          ]
+        : [{ type: "cover", startOnNewPage: true, blocks: [] }],
   };
 
   return {

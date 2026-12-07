@@ -42,7 +42,7 @@ export function DownloadAction({
     }
   };
 
-  const ready = !disabled && (base64 || downloadUrl);
+  const ready = !disabled && Boolean(base64 || downloadUrl);
 
   return (
     <div className={styles.row}>
@@ -53,12 +53,14 @@ export function DownloadAction({
         onClick={handleDownload}
         disabled={!ready}
       >
-        {ready ? "Baixar .docx formatado" : "Gerar documento primeiro"}
+        {ready ? "Baixar .docx formatado" : "Gere o documento primeiro"}
       </EditorialButton>
-      <p className={styles.hint}>
-        O arquivo .docx original nunca deixa o navegador — somente o JSON
-        estrutural viaja para o backend.
-      </p>
+      {fileName ? (
+        <p className={styles.fileName}>
+          <span className={styles.fileLabel}>Arquivo de saída</span>
+          {fileName}
+        </p>
+      ) : null}
     </div>
   );
 }

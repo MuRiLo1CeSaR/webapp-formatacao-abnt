@@ -1,46 +1,53 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
-    default: "ABNT Editorial — Formatação acadêmica",
+    default: "ABNT Editorial — formatação de TCC e artigos",
     template: "%s · ABNT Editorial",
   },
   description:
-    "Formatação de documentos acadêmicos segundo as normas ABNT, com revisão editorial e processamento 100% no navegador.",
+    "Revise margens, entrelinha, citações e referências de um .docx pelas normas ABNT e baixe o arquivo formatado. O documento é lido no seu navegador.",
   applicationName: "ABNT Editorial",
   authors: [{ name: "ABNT Editorial" }],
   keywords: [
     "ABNT",
+    "TCC",
     "formatação acadêmica",
     "NBR 14724",
-    "normas ABNT",
-    "editorial",
+    "NBR 6023",
+    "NBR 10520",
   ],
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F5F0",
+  themeColor: "#f7f5f0",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-        />
-      </head>
+    <html
+      lang="pt-BR"
+      className={`${newsreader.variable} ${instrumentSans.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

@@ -34,7 +34,7 @@ describe("MetadataForm", () => {
     expect(screen.getByPlaceholderText(/Ex: Intelig\u00eancia/)).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/Ex: Maria da Silva/)).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/Ex: Universidade Federal/)).toBeInTheDocument();
-    expect(screen.getByPlaceholderText(/Ex: Licenciatura em Computa\u00e7\u00e3o/)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Ex: Engenharia de Computa\u00e7\u00e3o/)).toBeInTheDocument();
     expect(screen.getByDisplayValue(/Outro/)).toBeInTheDocument();
   });
 
@@ -47,5 +47,19 @@ describe("MetadataForm", () => {
     expect(onChange).toHaveBeenCalled();
     const doc = onChange.mock.calls[0][0] as AbntDocument;
     expect(doc.metadata.title).toBe("Nova monografia");
+  });
+
+  it("aplica mudanca de entrelinha no documento (nao em uma chave extra)", () => {
+    const onChange = vi.fn();
+    render(<MetadataForm document={baseDocument} onChange={onChange} />);
+
+    fireEvent.change(screen.getByLabelText("Entrelinha"), {
+      target: { value: "2" },
+    });
+
+    expect(onChange).toHaveBeenCalled();
+    const doc = onChange.mock.calls[0][0] as AbntDocument;
+    expect(doc.formatting.lineSpacing).toBe(2);
+    expect(doc).not.toHaveProperty("document");
   });
 });

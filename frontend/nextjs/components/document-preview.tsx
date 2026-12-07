@@ -1,87 +1,140 @@
 "use client";
 
 import styles from "./document-preview.module.css";
+import sheet from "./sheet.module.css";
 import type { AbntDocument, BlockStyle, ContentBlock, Section } from "../lib/contract";
+
+/** 1 pt = 0,168 cqw (210 mm = 100 cqw). Mantém a proporção real da folha. */
+const pt = (value: number) => `${(value * 0.168).toFixed(3)}cqw`;
+/** 1 cm = 4,762 cqw. */
+const cm = (value: number) => `${(value * 4.762).toFixed(3)}cqw`;
 
 export function DocumentPreview({
   document,
   formatting,
+  stamped = false,
+  label = "Pré-visualização",
 }: {
   document: AbntDocument;
   formatting: NonNullable<AbntDocument["formatting"]>;
+  stamped?: boolean;
+  label?: string;
 }) {
+  const firstBodyIndex = document.sections.findIndex(
+    (section) => section.type !== "cover",
+  );
+  const folioBySection = new Map<Section, number>();
+  let folio = 0;
+  for (const section of document.sections) {
+    if (section.type !== "cover") {
+      folio += 1;
+      folioBySection.set(section, folio);
+    }
+  }
+
   return (
-    <section className={styles.preview}>
+    <section className={styles.preview} aria-label={label}>
       <header className={styles.header}>
-        <span className={styles.label}>Pré-visualização editorial</span>
-        <span className={styles.note}>
-          A4 · {formatting.lineSpacing} entrelinha · {formatting.textAlignment}
-        </span>
+        <h2 className={styles.label}>{label}</h2>
+        <p className={styles.note} data-numeric>
+          A4 · {formatting.font.family} {formatting.font.size} pt · entrelinha{" "}
+          {String(formatting.lineSpacing).replace(".", ",")}
+        </p>
       </header>
 
       <div className={styles.sheets}>
-        {document.sections.map((section: Section, sectionIndex: number) => (
-          <section key={sectionIndex} className={styles.section}>
-            <div className={styles.sheet} style={sheetStyle(formatting)}>
-              {section.title && (
-                <h2 className={styles.sectionTitle}>{section.title}</h2>
-              )}
-              <div className={styles.body}>
-                {section.blocks.map((block: ContentBlock, blockIndex: number) => (
-                  <BlockRenderer
-                    key={blockIndex}
-                    block={block}
-                    formatting={formatting}
-                  />
-                ))}
-              </div>
-              {section.type === "cover" && (
-                <div className={styles.coverFooter}>
-                  {document.metadata.institution}<br />
-                  {document.metadata.course}<br />
-                  {document.metadata.city}, {document.metadata.year}
-                </div>
+        {document.sections.map((section, index) => (
+          <div className={sheet.frame} key={`${section.type}-${index}`}>
+            <div className={sheet.sheet}>
+              {stamped && index === firstBodyIndex ? (
+                <span className={styles.stamp} aria-hidden="true">
+                  Conferido
+                </span>
+              ) : null}
+
+              {section.type !== "cover" ? (
+                <span className={sheet.folio} aria-hidden="true" data-numeric>
+                  {folioBySection.get(section) ?? 1}
+                </span>
+              ) : null}
+
+              {section.type === "cover" ? (
+                <Cover document={document} />
+              ) : (
+                <article className={styles.page}>
+                  {section.title ? (
+                    <h3 className={styles.sectionTitle}>{section.title}</h3>
+                  ) : null}
+                  {section.blocks.map((block, blockIndex) => (
+                    <BlockRenderer
+                      key={blockIndex}
+                      block={block}
+                      formatting={formatting}
+                    />
+                  ))}
+                </article>
               )}
             </div>
-          </section>
+          </div>
         ))}
       </div>
     </section>
   );
 }
 
-function sheetStyle(formatting: NonNullable<AbntDocument["formatting"]>) {
-  return {
-    marginLeft: `${formatting.margins.left}cm`,
-    marginRight: `${formatting.margins.right}cm`,
-    marginTop: `${formatting.margins.top}cm`,
-    marginBottom: `${formatting.margins.bottom}cm`,
-  } as React.CSSProperties;
+function Cover({ document }: { document: AbntDocument }) {
+  const { metadata } = document;
+  const course = [metadata.course, metadata.degree].filter(Boolean).join(" · ");
+  return (
+    <div className={sheet.cover}>
+      <p className={sheet.coverInstitution}>
+        {metadata.institution || "Instituição"}
+      </p>
+      {course ? <p className={sheet.coverCourse}>{course}</p> : null}
+      <p className={sheet.coverAuthor}>{metadata.author.name || "Autor"}</p>
+      <p className={sheet.coverTitle}>
+        {metadata.title || "Título do trabalho"}
+        {metadata.subtitle ? (
+          <span className={sheet.coverSubtitle}>{metadata.subtitle}</span>
+        ) : null}
+      </p>
+      <p className={sheet.coverPlace}>
+        {metadata.city ? `${metadata.city}, ` : ""}
+        {metadata.year ?? ""}
+      </p>
+    </div>
+  );
 }
 
-function BlockRenderer({ block, formatting }: { block: ContentBlock; formatting: NonNullable<AbntDocument["formatting"]> }) {
-  const base = {
+function BlockRenderer({
+  block,
+  formatting,
+}: {
+  block: ContentBlock;
+  formatting: NonNullable<AbntDocument["formatting"]>;
+}) {
+  const base: React.CSSProperties = {
     fontFamily: formatting.font.family,
-    fontSize: `${formatting.font.size}pt`,
+    fontSize: pt(formatting.font.size),
     lineHeight: formatting.lineSpacing,
-    color: "var(--color-ink)",
-  } as React.CSSProperties;
+    color: "var(--ink)",
+  };
 
   switch (block.kind) {
     case "heading":
       return (
-        <h3
+        <h4
           className={styles.heading}
           style={{
             ...base,
-            fontFamily: "var(--font-serif)",
             fontWeight: 600,
             textTransform: block.level === 1 ? "uppercase" : undefined,
-            marginBottom: block.level === 1 ? "var(--space-6)" : "var(--space-4)",
+            marginTop: block.level === 1 ? cm(1.2) : cm(0.8),
+            marginBottom: block.level === 1 ? cm(0.8) : cm(0.5),
           }}
         >
           {block.text}
-        </h3>
+        </h4>
       );
     case "paragraph":
       return (
@@ -90,17 +143,25 @@ function BlockRenderer({ block, formatting }: { block: ContentBlock; formatting:
         </p>
       );
     case "citation": {
-      const authorYear = `(${block.citation.author}, ${block.citation.year}${block.citation.pages ? `, p. ${block.citation.pages}` : ""})`;
+      const authorYear = `(${block.citation.author}, ${block.citation.year}${
+        block.citation.pages ? `, p. ${block.citation.pages}` : ""
+      })`;
       return (
-        <blockquote className={styles.citation} style={{ ...base, ...blockStyle(block.style) }}>
+        <blockquote
+          className={styles.citation}
+          style={{ ...base, fontSize: pt(10), lineHeight: 1, ...blockStyle(block.style) }}
+        >
           <p>{block.text}</p>
-          <span className={styles.citationAuthor}>{authorYear}</span>
+          <cite className={styles.citationAuthor}>{authorYear}</cite>
         </blockquote>
       );
     }
     case "footnote":
       return (
-        <p className={styles.footnote} style={{ ...base, fontSize: "9pt", ...blockStyle(block.style) }}>
+        <p
+          className={styles.footnote}
+          style={{ ...base, fontSize: pt(10), ...blockStyle(block.style) }}
+        >
           {block.footnote.text}
         </p>
       );
@@ -108,19 +169,15 @@ function BlockRenderer({ block, formatting }: { block: ContentBlock; formatting:
       return (
         <div className={styles.listWrapper}>
           {block.ordered ? (
-            <ol start={block.start} className={styles.list} style={{ ...base }}>
+            <ol start={block.start} className={styles.list} style={base}>
               {block.items.map((item, i) => (
-                <li key={i} style={{ lineHeight: formatting.lineSpacing }}>
-                  {item}
-                </li>
+                <li key={i}>{item}</li>
               ))}
             </ol>
           ) : (
-            <ul className={styles.list} style={{ ...base }}>
+            <ul className={styles.list} style={base}>
               {block.items.map((item, i) => (
-                <li key={i} style={{ lineHeight: formatting.lineSpacing }}>
-                  {item}
-                </li>
+                <li key={i}>{item}</li>
               ))}
             </ul>
           )}
@@ -129,14 +186,15 @@ function BlockRenderer({ block, formatting }: { block: ContentBlock; formatting:
     case "table":
       return (
         <figure className={styles.tableWrapper}>
-          <caption className={styles.tableCaption}>{block.caption}</caption>
-          <table className={styles.table} style={{ ...base, fontSize: `${(block.style?.fontSize ?? 10)}pt` }}>
+          <figcaption className={styles.caption}>{block.caption}</figcaption>
+          <table
+            className={styles.table}
+            style={{ ...base, fontSize: pt(block.style?.fontSize ?? 10) }}
+          >
             <thead>
               <tr>
                 {block.columns.map((col, i) => (
-                  <th key={i} colSpan={1} style={tableCellStyle(true)}>
-                    {col}
-                  </th>
+                  <th key={i}>{col}</th>
                 ))}
               </tr>
             </thead>
@@ -144,9 +202,7 @@ function BlockRenderer({ block, formatting }: { block: ContentBlock; formatting:
               {block.rows.map((row, rowIndex) => (
                 <tr key={rowIndex}>
                   {row.map((cell, cellIndex) => (
-                    <td key={cellIndex} style={tableCellStyle(false)}>
-                      {cell}
-                    </td>
+                    <td key={cellIndex}>{cell}</td>
                   ))}
                 </tr>
               ))}
@@ -157,52 +213,50 @@ function BlockRenderer({ block, formatting }: { block: ContentBlock; formatting:
     case "figure":
       return (
         <figure className={styles.figureWrapper}>
-          {block.src && (
+          {block.src ? (
+            // eslint-disable-next-line @next/next/no-img-element
             <img
               className={styles.figureImage}
               src={block.src}
               alt={block.alt ?? ""}
-              style={block.width ? { width: `${block.width}cm` } : undefined}
+              loading="lazy"
+              decoding="async"
+              style={block.width ? { width: cm(block.width) } : undefined}
             />
-          )}
-          <figcaption className={styles.figureCaption}>{block.caption}</figcaption>
+          ) : null}
+          <figcaption className={styles.caption}>{block.caption}</figcaption>
         </figure>
       );
     case "equation":
       return (
-        <div className={styles.equation} style={{ ...base, textAlign: "center" }}>
+        <p className={styles.equation} style={base}>
           {block.content}
-          {block.label && <span className={styles.equationLabel}> ({block.label})</span>}
-        </div>
+          {block.label ? (
+            <span className={styles.equationLabel}> ({block.label})</span>
+          ) : null}
+        </p>
       );
     case "pageBreak":
-      return <div className={styles.pageBreak} aria-hidden="true" />;
+      return <hr className={styles.pageBreak} aria-hidden="true" />;
     default:
       return null;
   }
 }
 
 function blockStyle(style: BlockStyle | undefined): React.CSSProperties {
-  const s = style;
-  if (!s) return {};
-  const styleObj: React.CSSProperties = {};
-  if (s.textAlignment) styleObj.textAlign = s.textAlignment as React.CSSProperties["textAlign"];
-  if (typeof s.lineSpacing === "number") styleObj.lineHeight = s.lineSpacing;
-  if (typeof s.firstLineIndent === "number") {
-    styleObj.textIndent = `${s.firstLineIndent}cm`;
-    styleObj.marginLeft = `${s.firstLineIndent}cm`;
+  if (!style) return {};
+  const result: React.CSSProperties = {};
+  if (style.textAlignment) {
+    result.textAlign = (
+      style.textAlignment === "justified" ? "justify" : style.textAlignment
+    ) as React.CSSProperties["textAlign"];
   }
-  if (s.color) styleObj.color = s.color;
-  return styleObj;
-}
-
-function tableCellStyle(header: boolean): React.CSSProperties {
-  return {
-    border: "0.5pt solid var(--color-line)",
-    padding: "0.2rem 0.4rem",
-    fontWeight: header ? 600 : 400,
-    backgroundColor: header ? "var(--color-bg-deep)" : undefined,
-  } as React.CSSProperties;
+  if (typeof style.lineSpacing === "number") result.lineHeight = style.lineSpacing;
+  if (typeof style.firstLineIndent === "number") {
+    result.textIndent = cm(style.firstLineIndent);
+  }
+  if (style.color) result.color = style.color;
+  return result;
 }
 
 export default DocumentPreview;

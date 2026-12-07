@@ -1,5 +1,6 @@
 "use client";
 
+import { IconX } from "./icons";
 import styles from "./error-banner.module.css";
 
 export interface ErrorBannerProps {
@@ -15,9 +16,9 @@ function variantOf(status?: number): "error" | "validation" | "critical" {
 }
 
 const VARIANT_LABEL: Record<"error" | "validation" | "critical", string> = {
-  error: "Erro",
-  validation: "Dados inválidos",
-  critical: "Falha do servidor",
+  error: "Não foi possível concluir",
+  validation: "Revise os dados",
+  critical: "O servidor falhou",
 };
 
 export function ErrorBanner({ message, onDismiss, status }: ErrorBannerProps) {
@@ -25,12 +26,19 @@ export function ErrorBanner({ message, onDismiss, status }: ErrorBannerProps) {
   const variant = variantOf(status);
 
   return (
-    <div className={[styles.banner, styles[variant]].filter(Boolean).join(" ")} role="alert">
+    <div
+      className={[styles.banner, styles[variant]].filter(Boolean).join(" ")}
+      role="alert"
+    >
       <span className={styles.label}>{VARIANT_LABEL[variant]}</span>
       <span className={styles.body}>{message}</span>
-      <button type="button" className={styles.dismiss} onClick={onDismiss} aria-label="Fechar aviso">
-        <span aria-hidden="true">×</span>
-        <span className={styles.visuallyHidden}>Fechar aviso</span>
+      <button
+        type="button"
+        className={styles.dismiss}
+        onClick={onDismiss}
+        aria-label="Fechar aviso"
+      >
+        <IconX />
       </button>
     </div>
   );

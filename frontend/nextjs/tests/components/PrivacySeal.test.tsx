@@ -7,11 +7,11 @@ describe("PrivacySeal", () => {
   it("exibe o selo de privacidade com texto de processamento client-side", () => {
     render(<PrivacySeal />);
 
-    const seal = screen.getByRole("note", { name: /selo de privacidade/i });
-    expect(seal).toBeInTheDocument();
-    expect(screen.getByText(/arquivo nunca sai do navegador/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/processamento 100% client-side via Mammoth\.js/i)
+      screen.getByText(/O \.docx fica no seu navegador/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Só o texto extraído vai para o servidor/i)
     ).toBeInTheDocument();
   });
 });

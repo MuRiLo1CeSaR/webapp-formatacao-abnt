@@ -1,20 +1,19 @@
 .row {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--space-3);
-  padding: var(--space-5);
-  background-color: var(--color-surface);
-  border: var(--border-hairline);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-xs);
+  min-width: 0;
 }
 
-.hint {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-faint);
-  text-transform: uppercase;
-  text-align: center;
+.fileName {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.fileLabel {
+  color: var(--muted);
 }

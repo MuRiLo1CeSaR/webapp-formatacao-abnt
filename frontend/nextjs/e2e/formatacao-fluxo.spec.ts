@@ -35,28 +35,26 @@ test("fluxo completo: upload .docx -> lint -> preview -> download, apenas JSON t
   await page.setInputFiles('input[type="file"]', FIXTURE);
 
   // Apos a extracao client-side (Mammoth.js), o form de metadados aparece
-  await page.waitForSelector('input[placeholder*="Ex: Inteligência"]', {
+  await page.waitForSelector('[placeholder*="Ex: Inteligência"]', {
     timeout: 20000,
   });
 
   // Preenche os metadados obrigatorios do contrato ABNT
-  await page.getByPlaceholderText(/Ex: Inteligência/).fill("Relatorio E2E");
-  await page.getByPlaceholderText(/Ex: Maria da Silva/).fill("QA Engenheiro");
-  await page.getByPlaceholderText(/Ex: Universidade Federal/).fill(
+  await page.getByPlaceholder(/Ex: Inteligência/).fill("Relatorio E2E");
+  await page.getByPlaceholder(/Ex: Maria da Silva/).fill("QA Engenheiro");
+  await page.getByPlaceholder(/Ex: Universidade Federal/).fill(
     "Universidade Teste"
   );
   await page
-    .getByPlaceholderText(/Ex: Licenciatura em Computação/)
+    .getByPlaceholder(/Ex: Engenharia de Computação/)
     .fill("Engenharia de Software");
 
   // Revisao com o linter ABNT (chama POST /lint apenas com JSON)
-  await page.getByRole("button", { name: /Revisar com o linter ABNT/ }).click();
+  await page.getByRole("button", { name: /Conferir normas ABNT/ }).click();
 
   // Painel de avisos + preview editorial aparecem
-  await expect(
-    page.getByText(/Nenhuma viola.ao encontrada|Avisos de formatacao/)
-  ).toBeVisible();
-  await expect(page.getByText("Relatorio E2E")).toBeVisible();
+  await expect(page.getByText("Revisão das normas")).toBeVisible();
+  await expect(page.getByText("Relatorio E2E").first()).toBeVisible();
 
   // Gera o .docx (chama POST /format apenas com JSON) e avanca para download
   await page.getByRole("button", { name: /Gerar .docx e baixar/ }).click();

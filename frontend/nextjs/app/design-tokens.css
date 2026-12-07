@@ -1,135 +1,83 @@
 /* ==========================================================================
-   Editorial Design System — ABNT
-   Design tokens: single source of truth for color, type, space and motion.
-   The palette is warm, paper-like and deliberately restrained.
+   ABNT Editorial — tokens
+   Contrato: DESIGN.md. Papel quente, tinta sépia, duas famílias.
+   Valores em OKLCH com o hex aproximado ao lado para conferência.
    ========================================================================== */
 
 :root {
-  /* ------------------------------------------------------------------------
-     Raw palette
-     Warm paper, sepia ink, and a small set of scholarly accents.
-     ------------------------------------------------------------------------ */
-  --paper-50: #fcfaf5;
-  --paper-100: #f7f5f0;
-  --paper-200: #f1ede4;
-  --paper-300: #e9e3d7;
-  --paper-400: #d8d1c4;
-  --paper-500: #bdb3a4;
-  --paper-600: #948a7e;
-  --paper-700: #6e655b;
-  --paper-800: #3a342e;
-  --paper-900: #24211d;
-  --paper-950: #1a1816;
+  color-scheme: light;
 
-  --sepia-100: #eadfd3;
-  --sepia-300: #c9a68f;
-  --sepia-500: #84503c;
-  --sepia-600: #6b3a2a;
-  --sepia-700: #4e2a1e;
-  --sepia-900: #2c1a13;
+  /* Papel — neutras tintadas entre 84° e 91°, croma 0.004–0.024 --------- */
+  --paper-0: oklch(99.7% 0.004 91.4); /* #fffefb — folha */
+  --paper-50: oklch(98.5% 0.007 88.6); /* #fcfaf5 */
+  --paper-100: oklch(97% 0.007 88.6); /* #f7f5f0 — fundo */
+  --paper-200: oklch(94.7% 0.013 86.8); /* #f1ede4 */
+  --paper-300: oklch(91.7% 0.017 84.6); /* #e9e3d7 */
+  --paper-400: oklch(86.3% 0.019 83.1); /* #d8d1c4 */
+  --paper-500: oklch(77.1% 0.024 78.2); /* #bdb3a4 */
+  --paper-700: oklch(51.2% 0.019 70.3); /* #6e655b */
+  --paper-800: oklch(32.9% 0.013 67.3); /* #3a342e */
+  --paper-950: oklch(21.1% 0.005 67.6); /* #1a1816 */
 
-  --navy-100: #e0e7ea;
-  --navy-500: #3a5566;
-  --navy-700: #1f3342;
-  --navy-900: #14212a;
+  /* Semântica ------------------------------------------------------------ */
+  --bg: var(--paper-100);
+  --surface: var(--paper-50);
+  --surface-sunken: var(--paper-200);
+  --sheet: var(--paper-0);
 
-  --moss-100: #e2eadd;
-  --moss-500: #557b5d;
-  --moss-700: #3f6b4a;
+  --ink: var(--paper-950);
+  --ink-soft: var(--paper-800);
+  --text: var(--paper-800);
+  --muted: var(--paper-700);
+  --faint: oklch(53.7% 0.021 70); /* #766c61 — 4.7:1, só ≥ 12px */
 
-  --ochre-100: #f4e8d4;
-  --ochre-500: #a97b2d;
-  --ochre-700: #8a611f;
+  --line: var(--paper-400);
+  --line-soft: oklch(90.5% 0.017 84.6); /* #e5dfd3 */
+  --line-strong: var(--paper-500);
 
-  --brick-100: #f3e1de;
-  --brick-500: #a9463f;
-  --brick-700: #8c2f2a;
+  --accent: oklch(40.6% 0.074 38.8); /* #6b3a2a — tinta de carimbo */
+  --accent-hover: oklch(33.7% 0.062 37.9); /* #522b1f */
+  --accent-soft: oklch(91.4% 0.019 62.4); /* #ece0d6 */
+  --accent-contrast: var(--paper-50);
 
-  /* ------------------------------------------------------------------------
-     Semantic color tokens
-     ------------------------------------------------------------------------ */
-  --color-bg: var(--paper-100);
-  --color-bg-deep: var(--paper-200);
-  --color-surface: var(--paper-50);
-  --color-surface-sunken: var(--paper-200);
-  --color-surface-tint: #efe8db;
-  --color-surface-inverse: var(--paper-950);
+  --success: oklch(48.6% 0.072 151); /* #3f6b4a */
+  --success-soft: oklch(92.7% 0.019 133.1); /* #e2eadd */
+  --warn: oklch(52.4% 0.096 75.1); /* #8a611f */
+  --warn-soft: oklch(93.5% 0.03 80.7); /* #f4e8d4 */
+  --error: oklch(44.2% 0.128 26.7); /* #8c2f2a */
+  --error-soft: oklch(92.3% 0.02 28.9); /* #f3e1de */
 
-  --color-ink: var(--paper-950);
-  --color-ink-soft: var(--paper-900);
-  --color-text: var(--paper-800);
-  --color-muted: var(--paper-700);
-  --color-faint: #766c61;
-  --color-inverse-text: var(--paper-50);
+  --focus: var(--accent);
+  --focus-ring: oklch(40.6% 0.074 38.8 / 0.22);
 
-  --color-line: var(--paper-400);
-  --color-line-soft: #e5dfd3;
-  --color-line-strong: var(--paper-500);
-  --color-line-ink: var(--paper-800);
+  /* Tipografia ---------------------------------------------------------- */
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-instrument), "Helvetica Neue", Helvetica, sans-serif;
 
-  --color-accent: var(--sepia-600);
-  --color-accent-hover: var(--sepia-700);
-  --color-accent-pressed: var(--sepia-900);
-  --color-accent-soft: var(--sepia-100);
-  --color-accent-contrast: var(--paper-50);
-
-  --color-navy: var(--navy-700);
-  --color-navy-soft: var(--navy-100);
-
-  --color-success: var(--moss-700);
-  --color-success-soft: var(--moss-100);
-  --color-warn: var(--ochre-700);
-  --color-warn-soft: var(--ochre-100);
-  --color-error: var(--brick-700);
-  --color-error-strong: #6f211d;
-  --color-error-soft: var(--brick-100);
-  --color-info: var(--navy-500);
-  --color-info-soft: var(--navy-100);
-
-  --color-focus: #a85d24;
-  --color-focus-ring: rgba(168, 93, 36, 0.28);
-
-  /* ------------------------------------------------------------------------
-     Typography
-     Editorial serif for display, IBM Plex Sans for interface and prose.
-     ------------------------------------------------------------------------ */
-  --font-serif: "Crimson Text", Georgia, serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
-    monospace;
-
+  --text-2xs: 0.6875rem; /* 11 */
   --text-xs: 0.75rem; /* 12 */
   --text-sm: 0.875rem; /* 14 */
   --text-base: 1rem; /* 16 */
-  --text-md: 1.125rem; /* 18 */
-  --text-lg: 1.3125rem; /* 21 */
-  --text-xl: 1.625rem; /* 26 */
-  --text-2xl: 2rem; /* 32 */
-  --text-3xl: 2.5rem; /* 40 */
-  --text-4xl: 3.25rem; /* 52 */
+  --text-md: 1.0625rem; /* 17 */
+  --text-lg: 1.25rem; /* 20 */
+  --text-xl: 1.5rem; /* 24 */
+  --text-2xl: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
 
-  --leading-tight: 1.08;
-  --leading-snug: 1.22;
+  --leading-none: 1;
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
   --leading-normal: 1.55;
   --leading-relaxed: 1.7;
-  --leading-loose: 1.9;
 
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-bold: 700;
 
-  --tracking-tight: -0.015em;
-  --tracking-snug: -0.008em;
+  --tracking-tight: -0.012em;
   --tracking-normal: 0;
-  --tracking-wide: 0.03em;
-  --tracking-wider: 0.12em;
-  --tracking-widest: 0.18em;
+  --tracking-wide: 0.05em;
 
-  /* ------------------------------------------------------------------------
-     Spacing scale — 4px base grid
-     ------------------------------------------------------------------------ */
+  /* Espaço — 4px base, três registros (controle / bloco / estrutura) ---- */
   --space-1: 0.25rem; /* 4 */
   --space-2: 0.5rem; /* 8 */
   --space-3: 0.75rem; /* 12 */
@@ -143,66 +91,43 @@
   --space-11: 5rem; /* 80 */
   --space-12: 6rem; /* 96 */
 
-  /* ------------------------------------------------------------------------
-     Borders, radii
-     Radii stay between 2px and 4px. Nothing pills except status dots.
-     ------------------------------------------------------------------------ */
+  /* Raios — variam por área, todos ≤ 6px -------------------------------- */
+  --radius-none: 0;
   --radius-xs: 2px;
   --radius-sm: 3px;
-  --radius-md: 4px;
+  --radius-md: 6px;
   --radius-full: 999px;
 
   --border-width: 1px;
-  --border-hairline: var(--border-width) solid var(--color-line);
-  --border-soft: var(--border-width) solid var(--color-line-soft);
-  --border-strong: var(--border-width) solid var(--color-line-strong);
-  --border-ink: var(--border-width) solid var(--color-line-ink);
-  --border-dashed: var(--border-width) dashed var(--color-line-strong);
+  --border-hairline: var(--border-width) solid var(--line);
+  --border-soft: var(--border-width) solid var(--line-soft);
+  --border-strong: var(--border-width) solid var(--line-strong);
+  --border-dashed: var(--border-width) dashed var(--line-strong);
 
-  /* ------------------------------------------------------------------------
-     Shadows — soft, low-contrast, never heavy
-     ------------------------------------------------------------------------ */
-  --shadow-xs: 0 1px 2px rgba(26, 24, 22, 0.04);
-  --shadow-sm: 0 1px 3px rgba(26, 24, 22, 0.06),
-    0 1px 2px rgba(26, 24, 22, 0.04);
-  --shadow-md: 0 8px 20px -12px rgba(26, 24, 22, 0.2),
-    0 2px 6px rgba(26, 24, 22, 0.05);
-  --shadow-lg: 0 24px 48px -28px rgba(26, 24, 22, 0.28),
-    0 4px 12px rgba(26, 24, 22, 0.05);
-  --shadow-inset: inset 0 1px 0 rgba(252, 250, 245, 0.5);
+  /* Elevação — só a folha está acima do papel --------------------------- */
+  --shadow-paper: 0 1px 0 oklch(21.1% 0.005 67.6 / 0.05),
+    0 18px 40px -28px oklch(21.1% 0.005 67.6 / 0.4);
 
-  /* ------------------------------------------------------------------------
-     Layout
-     ------------------------------------------------------------------------ */
-  --width-page: 1160px;
-  --width-preview: 1200px;
+  /* Layout -------------------------------------------------------------- */
+  --width-page: 1200px;
+  --width-controls: 408px;
   --width-prose: 68ch;
-  --width-narrow: 52ch;
-  --header-height: 72px;
+  --header-height: 64px;
 
-  /* ------------------------------------------------------------------------
-     Z-index layers
-     ------------------------------------------------------------------------ */
+  /* Movimento ----------------------------------------------------------- */
+  --duration-press: 120ms;
+  --duration-hover: 160ms;
+  --duration-enter: 220ms;
+  --duration-exit: 160ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --transition-colors: color var(--duration-hover) var(--ease-out),
+    background-color var(--duration-hover) var(--ease-out),
+    border-color var(--duration-hover) var(--ease-out);
+
+  /* Camadas ------------------------------------------------------------- */
   --z-base: 0;
   --z-raised: 10;
-  --z-dropdown: 100;
   --z-sticky: 200;
-  --z-overlay: 300;
-  --z-modal: 400;
   --z-toast: 500;
-
-  /* ------------------------------------------------------------------------
-     Motion
-     ------------------------------------------------------------------------ */
-  --duration-fast: 120ms;
-  --duration-base: 180ms;
-  --duration-slow: 280ms;
-  --ease-standard: cubic-bezier(0.2, 0.6, 0.3, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --transition-colors: color var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
-  --transition-transform: transform var(--duration-base) var(--ease-out);
-  --transition-shadow: box-shadow var(--duration-base) var(--ease-standard);
 }

@@ -6,8 +6,12 @@ import { Dropzone } from "../../components/dropzone";
 describe("Dropzone", () => {
   it("exibe a zona customizada com o formato aceito", () => {
     render(<Dropzone accept=".docx" onFileChange={vi.fn()} />);
-    expect(screen.getByText(/Arraste seu arquivo docx/i)).toBeInTheDocument();
-    expect(screen.getByText(/DOCX/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Arraste o \.docx do seu trabalho/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Arraste o arquivo DOCX/i })
+    ).toBeInTheDocument();
   });
 
   it("emite o arquivo ao soltar um .docx na zona", () => {
@@ -41,6 +45,6 @@ describe("Dropzone", () => {
 
     fireEvent.drop(zone, { dataTransfer: { files: [file] } });
     expect(onFileChange).not.toHaveBeenCalled();
-    expect(screen.getByText(/Formato não aceito/i)).toBeInTheDocument();
+    expect(screen.getByText(/Só aceita DOCX/i)).toBeInTheDocument();
   });
 });

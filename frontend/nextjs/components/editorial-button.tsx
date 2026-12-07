@@ -3,11 +3,7 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 import styles from "./editorial-button.module.css";
 
-export type EditorialButtonVariant =
-  | "primary"
-  | "secondary"
-  | "ghost"
-  | "danger";
+export type EditorialButtonVariant = "primary" | "secondary" | "ghost";
 
 export type EditorialButtonSize = "sm" | "md" | "lg";
 

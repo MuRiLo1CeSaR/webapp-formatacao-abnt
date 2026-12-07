@@ -45,3 +45,7 @@ npm-debug.log*
 htmlcov/
 .pytest_cache/
 .mypy_cache/
+
+# Playwright
+frontend/nextjs/test-results/
+frontend/nextjs/playwright-report/

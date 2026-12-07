@@ -1,23 +1,17 @@
 .banner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-sm);
-  border: var(--border-width) solid;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   font-size: var(--text-sm);
-  line-height: var(--leading-relaxed);
-  font-family: var(--font-sans);
-  animation: none;
+  line-height: var(--leading-normal);
+  border: var(--border-width) solid;
+  border-radius: var(--radius-sm);
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  font-weight: var(--weight-semibold);
+  flex: none;
+  font-weight: var(--weight-medium);
 }
 
 .body {
@@ -26,42 +20,41 @@
 }
 
 .dismiss {
+  display: grid;
   flex: none;
-  padding: 0 var(--space-2);
-  font-size: var(--text-lg);
-  line-height: 1;
-  background: transparent;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-}
-
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.15rem -0.3rem 0 0;
   padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  opacity: 0.75;
+  transition: var(--transition-colors);
 }
 
-.error {
-  background-color: var(--color-error-soft);
-  border-color: var(--color-error);
-  color: var(--color-error-strong);
+.dismiss svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.dismiss:hover {
+  opacity: 1;
+  border-color: currentColor;
+}
+
+.error,
+.validation,
+.critical {
+  background-color: var(--error-soft);
+  border-color: var(--error);
+  color: var(--error);
 }
 
 .validation {
-  background-color: var(--color-warn-soft);
-  border-color: var(--color-warn);
-  color: var(--color-warn-700);
-}
-
-.critical {
-  background-color: #f4dcd7;
-  border-color: var(--color-error-strong);
-  color: var(--color-error-strong);
+  background-color: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
 }

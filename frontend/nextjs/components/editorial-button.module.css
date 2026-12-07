@@ -1,54 +1,48 @@
 /* ==========================================================================
-   Editorial button — quiet, precise, warm
+   Botão editorial — quieto, preciso, com resposta imediata à pressão
    ========================================================================== */
 
 .button {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   max-width: 100%;
+  padding: 0 var(--space-5);
   font-family: var(--font-sans);
+  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  line-height: 1;
-  letter-spacing: var(--tracking-wide);
+  line-height: 1.2;
   text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
+  color: var(--ink);
+  background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-xs);
-  box-shadow: none;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: var(--transition-colors), box-shadow var(--duration-base)
-      var(--ease-standard),
-    transform var(--duration-fast) var(--ease-out);
+  transition: var(--transition-colors),
+    transform var(--duration-press) var(--ease-out);
 }
 
 .label {
   display: inline-block;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-wrap: balance;
 }
 
-/* Sizes ------------------------------------------------------------------ */
+/* Tamanhos --------------------------------------------------------------- */
 
 .sm {
-  min-height: 2.125rem;
-  padding: 0 var(--space-3);
+  min-height: 2.25rem;
   font-size: var(--text-xs);
 }
 
 .md {
-  min-height: 2.625rem;
-  padding: 0 var(--space-5);
-  font-size: var(--text-sm);
+  min-height: 2.75rem;
 }
 
 .lg {
-  min-height: 3.125rem;
+  min-height: 3rem;
   padding: 0 var(--space-6);
   font-size: var(--text-base);
 }
@@ -57,97 +51,53 @@
   width: 100%;
 }
 
-/* Variants --------------------------------------------------------------- */
+/* Variantes -------------------------------------------------------------- */
 
 .primary {
-  color: var(--color-accent-contrast);
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  color: var(--accent-contrast);
+  background-color: var(--accent);
+  border-color: var(--accent);
 }
 
 .primary:hover:not(:disabled) {
-  background-color: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
-}
-
-.primary:active:not(:disabled) {
-  background-color: var(--color-accent-pressed);
-  border-color: var(--color-accent-pressed);
-  box-shadow: none;
-  transform: translateY(0) scale(0.99);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .secondary {
-  color: var(--color-ink);
-  background-color: transparent;
-  border-color: var(--color-line-strong);
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .secondary:hover:not(:disabled) {
-  color: var(--color-accent);
-  background-color: var(--color-surface);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-xs);
-  transform: translateY(-1px);
-}
-
-.secondary:active:not(:disabled) {
-  color: var(--color-accent-hover);
-  background-color: var(--color-accent-soft);
-  box-shadow: none;
-  transform: translateY(0) scale(0.99);
+  color: var(--accent);
+  background-color: var(--surface);
+  border-color: var(--accent);
 }
 
 .ghost {
-  color: var(--color-text);
-  background-color: transparent;
-  border-color: transparent;
+  color: var(--text);
 }
 
 .ghost:hover:not(:disabled) {
-  color: var(--color-ink);
-  background-color: var(--color-surface-sunken);
+  color: var(--ink);
+  background-color: var(--surface-sunken);
 }
 
-.ghost:active:not(:disabled) {
-  background-color: var(--color-surface-tint);
-  transform: scale(0.99);
-}
+/* Estados ---------------------------------------------------------------- */
 
-.danger {
-  color: var(--color-accent-contrast);
-  background-color: var(--color-error);
-  border-color: var(--color-error);
+.button:active:not(:disabled) {
+  transform: scale(0.97);
 }
-
-.danger:hover:not(:disabled) {
-  background-color: var(--color-error-strong);
-  border-color: var(--color-error-strong);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
-}
-
-.danger:active:not(:disabled) {
-  background-color: var(--color-error-strong);
-  border-color: var(--color-error-strong);
-  box-shadow: none;
-  transform: translateY(0) scale(0.99);
-}
-
-/* States ----------------------------------------------------------------- */
 
 .button:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 3px var(--color-focus-ring);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .button:disabled,
 .button[aria-disabled="true"] {
   opacity: 0.45;
-  box-shadow: none;
   cursor: not-allowed;
   transform: none;
 }

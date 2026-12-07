@@ -14,11 +14,16 @@ describe("lib/mammoth-converter", () => {
     expect(request.document.metadata.author.name).toBe("");
     expect(request.document.formatting.pageSize).toBe("A4");
     expect(request.document.formatting.font).toEqual({ family: "Arial", size: 12 });
-    expect(request.document.sections).toHaveLength(1);
-    expect(request.document.sections[0].blocks[0].kind).toBe("heading");
-    expect(request.document.sections[0].blocks[0].text).toBe("T\u00edtulo da Obra");
-    expect(request.document.sections[0].blocks[1].kind).toBe("paragraph");
-    expect(request.document.sections[0].blocks[1].text).toBe("Par\u00e1grafo de teste.");
+    expect(request.document.sections).toHaveLength(2);
+    expect(request.document.sections[0].type).toBe("cover");
+    // O heading que repete o título da seção não vira bloco duplicado.
+    const firstBlock = request.document.sections[1].blocks[0] as {
+      kind: string;
+      text: string;
+    };
+    expect(request.document.sections[1].blocks).toHaveLength(1);
+    expect(firstBlock.kind).toBe("paragraph");
+    expect(firstBlock.text).toBe("Par\u00e1grafo de teste.");
     expect(request.options?.outputFileName).toBe("trabalho_formatado.docx");
     // O .docx original nunca sai do navegador: privacyMode false devolve base64.
     expect(request.options?.privacyMode).toBe(false);
