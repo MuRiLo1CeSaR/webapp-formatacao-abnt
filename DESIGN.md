@@ -1,178 +1,187 @@
 ---
-design_system: "linear-editorial-abnt"
-brand_anchor: "Linear"
-version: "1.1.0"
-created: "2026-12-06"
-status: "approved"
-grilling: "completed"
+design_system: "mesa-abnt"
+version: "2.0.0"
+created: "2025-12-06"
+revised: "2026-12-07"
+status: "em implementação"
+source_of_truth: "este arquivo"
 ---
 
-# DESIGN.md — Web App Formatação ABNT
+# DESIGN.md — ABNT Editorial
 
-## Design Read
+## 1. Leitura de design
 
-Reading this as: academic productivity tool for Brazilian university engineering students and colleagues, with an editorial/minimalist human language, leaning toward Linear-style design system (Geist type, warm gray surfaces, blue accent, restrained motion).
+**Público:** estudantes brasileiros de graduação e pós que formatam TCC, dissertação ou artigo às vésperas do prazo, e orientadores que revisam o arquivo antes da banca.
 
-**Grilling responses:**
-1. **FOR:** Computer engineering student and colleagues who format TCCs and academic papers at night, stressed about ABNT rules.
-2. **Why Linear:** signals precision, technical confidence, editorial restraint — exactly what an engineering student needs when submitting work to a professor.
-3. **User DOES after:** checks everything is correct, then sends to professor or prints the paper. The app's job ends at a clean, downloadable .docx they trust.
-4. **Where stuck:** homepage feels soulless/empty — needs humanity, not template polish.
-5. **Nothing cut:** design is intentionally simple — keep it that way, add soul through typography and copy, not features.
+**Tom:** preciso, calmo, impresso. A ferramenta fala como uma secretaria de curso competente — não como um produto de IA, não como um SaaS de produtividade. Nada de entusiasmo, nada de "poderoso". Ela mostra a folha e o que está fora da norma.
 
-## Three Dials
+**O que o produto é:** uma mesa de trabalho onde a folha A4 é o objeto central e os controles ficam na margem, como anotações de um revisor.
 
-| Dial | Value | Meaning |
-|------|-------|---------|
-| DESIGN_VARIANCE | 6 | Asymmetrical layouts, intentional white space — not centered/template |
-| MOTION_INTENSITY | 5 | Fade-in-up entrance, smooth hover 200ms, no animation spam |
-| VISUAL_DENSITY | 3 | Airy, premium, academic — whitespace as a signal, not filler |
+## 2. Por que não existe "marca âncora"
 
-## Brand Anchor: Linear
+A versão anterior deste documento ancorava o visual na Linear. Isso é o defeito, não a solução: qualquer produto SaaS pode ser "Linear-like", então a identidade seria transferível para outra marca sem quebrar nada — o teste de especificidade falha.
 
-Linear is the anchor for developer/dev-tools products. For ABNT formatador we adapt it to academic: editorial dark-ish surfaces, monospace hierarchy for technical elements (file names, paths), restrained blue accent, generous whitespace.
+A âncora agora é o próprio objeto do produto: **a página ABNT**. Margem de 3 cm, entrelinha 1,5, corpo 12 pt, título de seção em caixa alta. O que a interface mostra é a norma. Nenhum concorrente genérico pode copiar a composição sem copiar o produto.
 
-**Do not blend brands.** One system only.
+**Teste de especificidade:** se a marca fosse trocada por outra sem alterar layout, tipografia e conteúdo, o produto deixaria de fazer sentido — porque a folha, as margens medidas e as referências NBR *são* a interface.
 
-## Tokens
+## 3. Tipografia
 
-### Typography
+| Papel | Fonte | Uso |
+|-------|-------|-----|
+| Display | **Newsreader** (serifada, óptica variável, itálico real) | títulos de página e de seção, nome da marca, títulos da folha, legendas em itálico, números de passo |
+| Texto e interface | **Instrument Sans** (grotesca variável) | corpo da UI, rótulos, botões, campos, mensagens |
+| Documento | fonte escolhida pelo usuário (Times New Roman, Arial, Calibri…) | **somente** dentro da folha simulada — é dado do documento, não cromo da interface |
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--font-heading` | `"Geist", "Inter", ui-sans-serif, system-ui` | Headings, display |
-| `--font-body` | `"Geist", "Inter", ui-sans-serif, system-ui` | Body text |
-| `--font-mono` | `"Geist Mono", "JetBrains Mono", ui-monospace` | File names, paths, code snippets |
-| `--h1` | `clamp(2.5rem, 2rem + 2vw, 4rem)` | Page titles |
-| `--h2` | `clamp(1.875rem, 1.5rem + 1vw, 2.5rem)` | Section titles |
-| `--h3` | `clamp(1.25rem, 1rem + 0.5vw, 1.5rem)` | Subsection titles |
-| `--body` | `clamp(1rem, 0.875rem + 0.25vw, 1.125rem)` | Body text |
-| `--meta` | `0.875rem` | Captions, labels, timestamps |
-| `--line-height-heading` | `1.1` | Headings |
-| `--line-height-body` | `1.6` | Body text |
-| `--max-width-body` | `65ch` | Body line length |
+Sem terceira família. Sem monoespaçada: números usam `font-variant-numeric: tabular-nums`. A mono anterior existia só para sinalizar "técnico" e foi removida.
 
-### Color
+### Escala
 
-| Token | Value | Role |
-|-------|-------|------|
-| `--color-bg` | `#ffffff` | Primary background |
-| `--color-surface` | `#f8fafc` | Card / elevated surface |
-| `--color-surface-hover` | `#f1f5f9` | Hover state |
-| `--color-text` | `#0f172a` | Primary text |
-| `--color-text-muted` | `#64748b` | Secondary text |
-| `--color-accent` | `#0ea5e9` | Primary accent (blue) |
-| `--color-accent-hover` | `#0284c7` | Accent hover |
-| `--color-border` | `#e2e8f0` | Borders, dividers |
-| `--color-border-focus` | `#0ea5e9` | Focus border |
-| `--color-success` | `#10b981` | Success states |
-| `--color-warning` | `#f59e0b` | Warning states |
-| `--color-error` | `#ef4444` | Error states |
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `--text-2xs` | 0.6875rem / 11px | legenda de rodapé, medidas da folha |
+| `--text-xs` | 0.75rem / 12px | rótulos, metadados, contadores |
+| `--text-sm` | 0.875rem / 14px | corpo secundário, itens de revisão |
+| `--text-base` | 1rem / 16px | corpo da interface |
+| `--text-md` | 1.0625rem / 17px | títulos de componente |
+| `--text-lg` | 1.25rem / 20px | título de seção |
+| `--text-xl` | 1.5rem / 24px | título do painel |
+| `--text-2xl` | clamp(1.75rem, 1.4rem + 1vw, 2.25rem) | título de página |
 
-### Spacing
+Contraste de hierarquia real: display em 24–36 px contra rótulos em 12 px. Nada de "tudo medium". Pesos disponíveis: 400, 500, 600. O itálico da Newsreader é usado como voz editorial (legendas, referências de norma), nunca como decoração.
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--space-1` | `0.25rem` | 4px |
-| `--space-2` | `0.5rem` | 8px |
-| `--space-3` | `0.75rem` | 12px |
-| `--space-4` | `1rem` | 16px |
-| `--space-5` | `1.25rem` | 20px |
-| `--space-6` | `1.5rem` | 24px |
-| `--space-8` | `2rem` | 32px |
-| `--space-10` | `2.5rem` | 40px |
-| `--space-12` | `3rem` | 48px |
-| `--space-16` | `4rem` | 64px |
-| `--space-20` | `5rem` | 80px |
+## 4. Cor
 
-Section padding: hero `space-20` top/bottom, inner sections `space-16`, tight content `space-12`.
-Card padding: `space-6` minimum (24px).
-Gap between columns: `space-8` minimum (32px).
+Uma única cor de destaque: **sépia-tinta** (`--accent`), um marrom-avermelhado de tinta de carimbo. Verde, âmbar e tijolo existem apenas como estados semânticos (sucesso, atenção, erro) e nunca como decoração. O azul-marinho "info" foi removido.
 
-### Border & Radius
+Neutras tintadas no matiz 67–91 (amarelo-quente), croma 0.004–0.024. Não há `#fff` nem `#000` na interface. A folha usa `oklch(99.7% 0.004 91.4)` — branco de papel, não branco de tela.
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--radius-sm` | `0.25rem` | 4px — small elements |
-| `--radius-md` | `0.375rem` | 6px — cards, inputs |
-| `--radius-lg` | `0.5rem` | 8px — modals, panels |
-| `--border-width` | `1px` | Standard borders |
-| `--border-style` | `solid` | All borders |
+### Tokens (OKLCH)
 
-## Anti-Slop Rules (hard)
+| Token | Valor | Hex aprox. | Contraste sobre `--bg` |
+|-------|-------|-----------|------------------------|
+| `--paper-0` | `oklch(99.7% 0.004 91.4)` | #fffefb | — (folha) |
+| `--bg` | `oklch(97.0% 0.007 88.6)` | #f7f5f0 | — |
+| `--surface` | `oklch(98.5% 0.007 88.6)` | #fcfaf5 | — |
+| `--surface-sunken` | `oklch(94.7% 0.013 86.8)` | #f1ede4 | — |
+| `--ink` | `oklch(21.1% 0.005 67.6)` | #1a1816 | 16.2:1 |
+| `--text` | `oklch(32.9% 0.013 67.3)` | #3a342e | 11.3:1 |
+| `--muted` | `oklch(51.2% 0.019 70.3)` | #6e655b | 5.2:1 |
+| `--faint` | `oklch(53.7% 0.021 70.0)` | #766c61 | 4.7:1 |
+| `--line` | `oklch(86.3% 0.019 83.1)` | #d8d1c4 | — |
+| `--line-soft` | `oklch(90.5% 0.017 84.6)` | #e5dfd3 | — |
+| `--accent` | `oklch(40.6% 0.074 38.8)` | #6b3a2a | 8.5:1 |
+| `--accent-hover` | `oklch(33.7% 0.062 37.9)` | #522b1f | 11.2:1 |
+| `--accent-soft` | `oklch(91.4% 0.019 62.4)` | #ece0d6 | — |
+| `--success` | `oklch(48.6% 0.072 151.0)` | #3f6b4a | 5.7:1 |
+| `--warn` | `oklch(52.4% 0.096 75.1)` | #8a611f | 5.1:1 |
+| `--error` | `oklch(44.2% 0.128 26.7)` | #8c2f2a | 7.5:1 |
 
-1. **No gradient heroes** — solid backgrounds only.
-2. **No frosted glass / `backdrop-filter`** — Linear doesn't use it.
-3. **No Space Grotesk everywhere** — Geist only, one type family.
-4. **No monochrome dark + one accent** — we use warm neutrals + blue accent.
-5. **No symmetric 3-column feature grids** — asymmetrical preferred.
-6. **No placeholder content** — no Lorem ipsum, no `#`, no empty divs.
-7. **No `outline: none` without replacement** — visible focus indicators required.
-8. **No more than 2 typefaces** — Geist + Geist Mono only.
-9. **No default purple-blue mesh gradients** — never.
-10. **No `em-dash` cascade** in copy — max 2 per page.
+Todo texto atinge WCAG AA (≥ 4,5:1). Texto sobre `--accent` usa `--paper-50` com 8,9:1. `--faint` só é usado em texto ≥ 12 px e nunca para informação essencial.
 
-## Layout Rules
+## 5. Espaço e raio
 
-- **CSS Grid** for page-level layout, flexbox only for component internals.
-- **Asymmetrical over symmetrical** — sidebar + main beats centered column.
-- **One hero pattern per page** — don't compose multiple decorative effects.
-- **Section rhythm:** alternate full-width / wide / contained widths.
-- **Left-align body text** — never justify.
-- **Homepage needs humanity:** avoid empty/template feel. Use real copy, real examples, real academic context.
+Base de 4 px, mas com três registros declarados — não tudo 16 px:
 
-## Motion
+| Registro | Token | Valor | Uso |
+|----------|-------|-------|-----|
+| Controle | `--space-1..3` | 4 / 8 / 12 px | dentro de botões, campos e itens de lista |
+| Bloco | `--space-4..6` | 16 / 20 / 24 px | padding de seção de formulário, respiro entre campos |
+| Estrutura | `--space-8..12` | 40 / 48 / 64 / 80 px | entre colunas, topo do workspace, rodapé |
 
-| Motion | Rule |
-|--------|------|
-| Hover | 200ms ease-out on interactive elements |
-| Entrance | Fade-in-up, 20-40px offset, 300ms, stagger 100ms |
-| Scroll reveal | Intersection Observer, no libraries |
-| Reduced motion | `@media (prefers-reduced-motion: reduce)` → `animation: none` |
-| No animation on | Page background, entire sections at once, reading text, social icons |
+Raios com variação por área, todos ≤ 6 px:
 
-## Accessibility (non-negotiable)
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `--radius-none` | 0 | folha A4, filetes, réguas |
+| `--radius-xs` | 2px | campos, etiquetas, botões |
+| `--radius-sm` | 3px | blocos e superfícies |
+| `--radius-md` | 6px | painel de revisão (maior área) |
+| `--radius-full` | 999px | apenas pontos de status de 6 px |
 
-- Focus indicators visible on all interactive elements.
-- Color never sole differentiator — add icons/text labels.
-- Form inputs have `<label>`.
-- Skip-to-content link.
-- Semantic HTML: `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`.
-- Sequential heading hierarchy (h1 → h2 → h3).
-- Alt text on all images; decorative gets `alt=""`.
-- `aria-current="page"` on active nav links.
-- Touch targets minimum 44x44px.
-- Test with `prefers-reduced-motion`, `prefers-color-scheme`.
+Sem cantos arredondados em tudo, sem `rounded-full` em badges.
 
-## Responsive Breakpoints
+## 6. Layout
 
-| Breakpoint | Value | Usage |
-|------------|-------|-------|
-| Mobile | 320px - 767px | Single column, stacked |
-| Tablet | 768px - 1023px | Two columns where appropriate |
-| Desktop | 1024px+ | Full layout, sidebar + main |
+- Grade de trabalho: `minmax(0, 336px) minmax(0, 1fr)`, intervalo de 56 px. A coluna estreita é a margem de controles; a larga é a mesa.
+- Cabeçalho de 64 px, filete inferior, sem navegação de marketing.
+- Trilha de passos na coluna de controles: **1 Documento · 2 Dados · 3 Revisão · 4 Arquivo**, com o passo atual em tinta e os demais em `--faint`. Números em Newsreader itálico. Sem pílulas, sem barra de progresso.
+- Uma única camada de contenção por bloco: a superfície tem borda *ou* sombra, nunca as duas; nenhum card dentro de card.
+- Estado inicial: uma folha A4 real (capa + início de introdução) como amostra do produto, com guias de margem 3 cm / 2 cm marcadas. É o "hero": conteúdo concreto, altura definida pelo conteúdo, sem frase centralizada com CTA.
+- Formulário em grade de 6 colunas com spans variados (título 6, autor 4 + matrícula 2, instituição 4 + curso 2), quebrando o ritmo de linhas idênticas.
+- Pré-visualização escalável: a folha usa `container-type: inline-size` e todas as medidas internas em `cqw` (1 mm = 0,476 cqw). Em 210 mm ela é 1:1; abaixo disso, reduz proporcionalmente sem overflow. As medidas reais em mm só existem no arquivo exportado e no `@media print`.
+- Todo filho de grade/flex com conteúdo variável recebe `min-width: 0`; nomes de arquivo usam `overflow-wrap: anywhere`.
 
-## Components (inventory)
+## 7. Movimento
 
-| Component | States | Notes |
-|-----------|--------|-------|
-| EditorialButton | default, hover, focus, active, disabled, loading | Primary/secondary variants |
-| Dropzone | idle, drag-over, drag-reject, success, error | .docx only |
-| MetadataForm | default, hover, focus, error, disabled | Required fields: title, author, institution, course |
-| LinterPanel | idle, loading, success, error, empty | Violation list |
-| DocumentPreview | idle, loading, error | Read-only preview |
-| DownloadAction | idle, generating, success, error | Download .docx |
-| ErrorBanner | default, dismissible | Error messages |
-| PrivacySeal | static | Trust badge |
+| Situação | Regra |
+|----------|-------|
+| Pressão de botão | `scale(0.97)`, 120 ms, `--ease-out` |
+| Hover | cor/borda/sombra, 160 ms, `--ease-out`; nunca deslocamento vertical |
+| Entrada de bloco (arquivo, lista de revisão, folha) | opacidade 0→1 + `translateY(6px)`→0, 220 ms, `--ease-out`, via `@starting-style` |
+| Carimbo "conferido" | `clip-path: inset(0 100% 0 0)`→`inset(0)`, 260 ms, `--ease-out`, uma vez por revisão |
+| Saída | 160 ms (sempre mais rápida que a entrada) |
+| Curvas | `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` |
+| Proibido | `ease-in`, bounce, elastic, shake, `transition: all`, animação em propriedades de layout |
+| Movimento reduzido | remove transformações; mantém opacidade em 120 ms |
 
-## Pre-Flight Checklist
+Uma única animação de deleite por fluxo: o carimbo editorial que aparece na folha quando a revisão não encontra apontamentos. Tem propósito (confirma o estado), é rara (só no sucesso) e não bloqueia interação.
 
-- [ ] Design Read declared (with grilling responses)
-- [ ] Three dials set
-- [ ] Brand anchor selected (Linear)
-- [ ] Tokens defined in DESIGN.md
-- [ ] Anti-slop rules reviewed
-- [ ] Component inventory named
-- [ ] Responsive breakpoints defined
-- [ ] Accessibility rules listed
-- [ ] Homepage humanity check: real copy, real academic context, no template feel
+## 8. Itens da lista anti-slop usados — e por quê
+
+Nenhum item proibido é usado sem justificativa. Os casos de borda:
+
+| Item | Onde | Justificativa |
+|------|------|---------------|
+| Serifada + grotesca (duas famílias) | todo o produto | Dentro do limite; não é Inter/Roboto/Arial/Open Sans/system-ui. A serifada é o objeto (texto acadêmico), a grotesca é o cromo. |
+| Ícone acima do título | dropzone | É um alvo de arrastar, não um card de feature. O ícone é reduzido a 20 px, sem caixa, e o texto é alinhado à esquerda — o padrão "ícone grande + heading centralizado" não ocorre. |
+| Branco quase puro | folha A4 | Representa papel impresso. É o único lugar; nenhuma superfície de interface usa branco puro. |
+| Fonte "genérica" (Times/Arial) | pré-visualização | É o dado do documento do usuário, não escolha de interface. O produto deve mostrar exatamente a fonte que será exportada. |
+| Régua/guia de margem | folha de amostra | Não é decoração: mostra a norma que o produto aplica (3 cm esquerda/superior, 2 cm direita/inferior). |
+| Sombras | apenas a folha | A folha é o único objeto elevado. Cards usam filete. |
+| Texto justificado | dentro da folha | Exigência da NBR 14724 para o corpo do documento. Fora da folha, todo texto é alinhado à esquerda. |
+
+Removidos sem justificativa possível: mono decorativa, caixa-alta em todos os rótulos, marcas de corte, contador com zero à esquerda, shake de erro, filtro `saturate`, cinco acentos, rota de design system na navegação, glifos como ícones, links mortos e jargão de implementação na copy.
+
+## 9. Copy
+
+Regra: nomear o comportamento concreto e o resultado para o usuário. Termos técnicos só quando o usuário os usa (ABNT, NBR, .docx, entrelinha, margem).
+
+| Antes | Depois |
+|-------|--------|
+| "Revisar com o linter ABNT" | "Conferir normas ABNT" |
+| "Somente o JSON estrutural é enviado ao servidor" | "O .docx fica no seu navegador. Só o texto extraído vai para o servidor." |
+| "processamento 100% client-side via Mammoth.js" | "O arquivo é lido no seu navegador." |
+| "Aguardando documento" | "Sua folha, antes de começar." + amostra real |
+| "Backend offline (http://localhost:8000)" | "O servidor de revisão não respondeu. Inicie o backend e tente de novo." |
+
+Sem slogans "não é X, é Y", sem "potencialize/revolucione/robusto", sem emoji.
+
+## 10. Acessibilidade
+
+- Rótulos associados por `htmlFor`/`id` em todos os campos.
+- Foco visível: contorno de 2 px em `--accent` com offset de 2 px; nenhum `outline: none` sem substituto.
+- Alvos de toque ≥ 44×44 px (ícones podem ser 16 px, a área clicável não).
+- Cor nunca é o único diferenciador: severidade sempre tem rótulo textual ("Erro", "Aviso").
+- Um `<h1>` por página (visualmente oculto no editor), hierarquia `h1 → h2 → h3` sequencial.
+- `aria-current="step"` na trilha de passos; `aria-live` na lista de revisão e no status do dropzone.
+- `prefers-reduced-motion` remove deslocamento e mantém opacidade.
+- Contraste mínimo AA verificado na seção 4.
+
+## 11. Performance
+
+- Fontes via `next/font/google` (self-hosted no build, sem requisição ao Google em runtime).
+- Apenas `transform`, `opacity` e `clip-path` animados.
+- Sem `backdrop-filter`, sem `filter` em estados, sem sombras em cascata.
+- A folha é escalada por container query, sem JS de medição.
+- `content-visibility: auto` nas seções longas da pré-visualização.
+
+## 12. Registro dos estágios
+
+| Estágio | Entrega | Verificação |
+|---------|---------|-------------|
+| 0 | `docs/auditoria-estagio-0.md` + este documento | revisão humana, sem alteração de código |
+| 1 | tokens, fontes, base tipográfica, contraste | contraste calculado; build |
+| 2 | estrutura: mesa, folha, formulário, trilha de passos | 1440/768/390 px; sem overflow |
+| 3 | componentes, ícones, copy, carimbo | teclado, foco, testes unitários |
+| 4 | auto-teste, a11y, performance, diffs | build + testes + e2e + capturas |
