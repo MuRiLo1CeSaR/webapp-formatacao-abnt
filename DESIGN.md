@@ -29,7 +29,7 @@ A âncora agora é o próprio objeto do produto: **a página ABNT**. Margem de 3
 
 | Papel | Fonte | Uso |
 |-------|-------|-----|
-| Display | **Newsreader** (serifada, óptica variável, itálico real) | títulos de página e de seção, nome da marca, títulos da folha, legendas em itálico, números de passo |
+| Display | **Newsreader** (serifada, óptica variável, itálico real) | títulos de página e de seção, nome da marca, legendas em itálico, números de passo |
 | Texto e interface | **Instrument Sans** (grotesca variável) | corpo da UI, rótulos, botões, campos, mensagens |
 | Documento | fonte escolhida pelo usuário (Times New Roman, Arial, Calibri…) | **somente** dentro da folha simulada — é dado do documento, não cromo da interface |
 
@@ -103,12 +103,13 @@ Sem cantos arredondados em tudo, sem `rounded-full` em badges.
 
 ## 6. Layout
 
-- Grade de trabalho: `minmax(0, 336px) minmax(0, 1fr)`, intervalo de 56 px. A coluna estreita é a margem de controles; a larga é a mesa.
+- Grade de trabalho: `minmax(0, 408px) minmax(0, 1fr)`, intervalo de 48 px. A coluna estreita é a margem de controles; a larga é a mesa.
 - Cabeçalho de 64 px, filete inferior, sem navegação de marketing.
 - Trilha de passos na coluna de controles: **1 Documento · 2 Dados · 3 Revisão · 4 Arquivo**, com o passo atual em tinta e os demais em `--faint`. Números em Newsreader itálico. Sem pílulas, sem barra de progresso.
 - Uma única camada de contenção por bloco: a superfície tem borda *ou* sombra, nunca as duas; nenhum card dentro de card.
 - Estado inicial: uma folha A4 real (capa + início de introdução) como amostra do produto, com guias de margem 3 cm / 2 cm marcadas. É o "hero": conteúdo concreto, altura definida pelo conteúdo, sem frase centralizada com CTA.
-- Formulário em grade de 6 colunas com spans variados (título 6, autor 4 + matrícula 2, instituição 4 + curso 2), quebrando o ritmo de linhas idênticas.
+- Formulário em grade de 6 colunas: título e subtítulo ocupam a linha inteira; os demais campos formam pares 3 + 3 (autor/matrícula, instituição/curso, cidade/ano, grau/tipo). Em telas ≤ 640 px tudo vira coluna única.
+- Capa: instituição, curso, autor, título e cidade/ano, centralizados, na mesma ordem do .docx gerado. Títulos de seção no corpo do documento são caixa alta e alinhados à esquerda — nunca centralizados.
 - Pré-visualização escalável: a folha usa `container-type: inline-size` e todas as medidas internas em `cqw` (1 mm = 0,476 cqw). Em 210 mm ela é 1:1; abaixo disso, reduz proporcionalmente sem overflow. As medidas reais em mm só existem no arquivo exportado e no `@media print`.
 - Todo filho de grade/flex com conteúdo variável recebe `min-width: 0`; nomes de arquivo usam `overflow-wrap: anywhere`.
 
@@ -125,7 +126,7 @@ Sem cantos arredondados em tudo, sem `rounded-full` em badges.
 | Proibido | `ease-in`, bounce, elastic, shake, `transition: all`, animação em propriedades de layout |
 | Movimento reduzido | remove transformações; mantém opacidade em 120 ms |
 
-Uma única animação de deleite por fluxo: o carimbo editorial que aparece na folha quando a revisão não encontra apontamentos. Tem propósito (confirma o estado), é rara (só no sucesso) e não bloqueia interação.
+Uma única animação de deleite por fluxo: o carimbo editorial que aparece na primeira página do corpo — nunca na capa — quando a revisão não encontra apontamentos. Tem propósito (confirma o estado), é rara (só no sucesso) e não bloqueia interação.
 
 ## 8. Itens da lista anti-slop usados — e por quê
 
@@ -185,3 +186,20 @@ Sem slogans "não é X, é Y", sem "potencialize/revolucione/robusto", sem emoji
 | 2 | estrutura: mesa, folha, formulário, trilha de passos | 1440/768/390 px; sem overflow |
 | 3 | componentes, ícones, copy, carimbo | teclado, foco, testes unitários |
 | 4 | auto-teste, a11y, performance, diffs | build + testes + e2e + capturas |
+
+## 13. Verificação (07/12/2026)
+
+| Checagem | Resultado |
+|----------|-----------|
+| Contraste WCAG AA | 0 falhas em 6 estados (inicial, formulário e revisão, em 1440 px e 390 px), medido por script sobre a cor computada de cada nó de texto |
+| Rótulos de formulário | 0 campos sem rótulo associado |
+| Hierarquia de títulos | 1 `h1`, nenhum salto de nível |
+| Overflow horizontal | 0 px em 390, 900 e 1440 px |
+| Alvos de toque | todos ≥ 44 px; exceção única: o `input[type=file]` visualmente oculto |
+| Links mortos / `href="#"` | 0 |
+| Movimento reduzido | `transform` sai das transições; opacidade e cor permanecem em 120 ms |
+| Foco por teclado | primeiro Tab alcança o dropzone com contorno de 2 px |
+| Testes unitários | 20/20 |
+| Testes de backend | 48/48 |
+| E2E | fluxo completo upload → revisão → geração → download, com auditoria de que só JSON trafega |
+| Build de produção | conclui sem erro |
