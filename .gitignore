@@ -52,3 +52,46 @@ frontend/nextjs/playwright-report/
 
 # Saídas geradas pelo backend
 backend/fastapi/output/*.docx
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# IDE specific
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Hermes specific
+.agents/
+.gitnexus/
+skills-lock.json
+INSTRUCOES-*.md
+PLANO-*.md
+CHANGELOG.md
+
+# Lab / test files
+frontend/nextjs/app/lab/
+frontend/nextjs/app/metadata.ts
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.egg-info/
+.eggs/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# Saídas geradas pelo backend
+backend/fastapi/output/*.docx
