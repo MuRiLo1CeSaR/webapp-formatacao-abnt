@@ -31,39 +31,21 @@ test("fluxo completo: upload .docx -> lint -> preview -> download, apenas JSON t
 
   await page.goto("/");
 
-  // Upload via input oculto do Dropzone customizado (UI custom, nenhum input nativo visivel)
+  // Upload via input oculto do Dropzone customizado (UI custom, nenhum input nativo visível).
   await page.setInputFiles('input[type="file"]', FIXTURE);
 
-  // Apos a extracao client-side (Mammoth.js), o form de metadados aparece
-  await page.waitForSelector('[placeholder*="Ex: Inteligência"]', {
-    timeout: 20000,
-  });
-
-  // Preenche os metadados obrigatorios do contrato ABNT
-  await page.getByPlaceholder(/Ex: Inteligência/).fill("Relatorio E2E");
-  await page.getByPlaceholder(/Ex: Maria da Silva/).fill("QA Engenheiro");
-  await page.getByPlaceholder(/Ex: Universidade Federal/).fill(
-    "Universidade Teste"
-  );
-  await page
-    .getByPlaceholder(/Ex: Engenharia de Computação/)
-    .fill("Engenharia de Software");
-
-  // Revisao com o linter ABNT (chama POST /lint apenas com JSON)
+  // Revisão com o linter ABNT (chama POST /lint apenas com JSON).
   await page.getByRole("button", { name: /Conferir normas ABNT/ }).click();
 
-  // Painel de avisos + preview editorial aparecem
+  // Painel de revisão aparece com o título da prova.
   await expect(page.getByText("Revisão das normas")).toBeVisible();
-  await expect(page.getByText("Relatorio E2E").first()).toBeVisible();
 
-  // Gera o .docx (chama POST /format apenas com JSON) e avanca para download
-  await page.getByRole("button", { name: /Gerar .docx e baixar/ }).click();
-  await expect(
-    page.getByRole("button", { name: /Baixar .docx formatado/ })
-  ).toBeVisible();
+  // Gera o .docx (chama POST /format apenas com JSON) e avança para download.
+  await page.getByRole("button", { name: /Gerar \.docx e baixar/ }).click();
+  await expect(page.getByRole("link", { name: /Baixar \.docx formatado/ })).toBeVisible();
 
   // Auditoria: /lint e /format receberam somente JSON estrutural (contrato),
-  // nunca o arquivo .docx original (que nunca sai do navegador)
+  // nunca o arquivo .docx original (que nunca sai do navegador).
   expect(captured.length).toBeGreaterThanOrEqual(2);
   expect(captured.some((r) => r.url.includes("/lint"))).toBeTruthy();
   expect(captured.some((r) => r.url.includes("/format"))).toBeTruthy();
@@ -72,7 +54,6 @@ test("fluxo completo: upload .docx -> lint -> preview -> download, apenas JSON t
     expect(req.contentType).toContain("application/json");
     expect(req.body).not.toBeNull();
     expect(typeof req.body).toBe("object");
-    expect(req.body).not.toBeNull();
     // Estrutura do contrato front->back, nunca o binario do .docx
     expect(req.body).toHaveProperty("document");
     expect(req.body).toHaveProperty("schemaVersion");

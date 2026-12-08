@@ -1,7 +1,7 @@
 @import "./design-tokens.css";
 
 /* ==========================================================================
-   Base — reset e tipografia editorial
+   Base — reset e tipografia
    ========================================================================== */
 
 *,
@@ -21,7 +21,6 @@ html {
 
 body {
   min-height: 100vh;
-  margin: 0;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -42,17 +41,17 @@ h6 {
   font-family: var(--font-serif);
   color: var(--ink);
   font-weight: var(--weight-medium);
-  line-height: var(--leading-tight);
+  line-height: var(--leading-display);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: 2.25rem; /* 36px */
+  font-size: var(--text-2xl);
 }
 
 h2 {
-  font-size: 1.75rem; /* 28px */
+  font-size: var(--text-xl);
 }
 
 h3 {
@@ -60,7 +59,7 @@ h3 {
 }
 
 h4 {
-  font-size: var(--text-md);
+  font-size: var(--text-base);
 }
 
 p {
@@ -107,6 +106,7 @@ hr {
   border-top: var(--border-hairline);
 }
 
+/* Sem monoespaçada: números técnicos herdam a grotesca com dígitos tabulares. */
 code,
 kbd,
 samp {
@@ -140,12 +140,11 @@ samp {
   border: 0;
 }
 
-/* Números sempre alinhados em coluna. */
 [data-numeric] {
   font-variant-numeric: tabular-nums;
 }
 
-/* Movimento reduzido: remove transformações, mantém opacidade em 120ms. */
+/* Movimento reduzido: remove transformações, mantém opacidade e cor. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

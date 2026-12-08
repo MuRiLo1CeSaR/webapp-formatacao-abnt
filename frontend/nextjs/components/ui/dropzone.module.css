@@ -1,0 +1,60 @@
+/* Zona de upload — filete, sem sombra, sem card dentro de card. */
+
+.root {
+  border: var(--border-hairline);
+  border-radius: var(--radius-2);
+  background-color: var(--surface);
+  position: relative;
+  min-width: 0;
+}
+
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  position: relative;
+  z-index: var(--z-base);
+  cursor: pointer;
+}
+
+.dragging {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.kicker {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--ink);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-dense);
+  color: var(--muted);
+}
+
+/* Input nativo oculto sob o dropzone; teclado e leitor de tela intactos. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+}

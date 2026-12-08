@@ -1,0 +1,150 @@
+/* Prova A4 — container query; 1 mm = 0,476 cqw. */
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+@starting-style {
+  .figure {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.frame {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+  padding: 14.29cqw 9.52cqw 9.52cqw 14.29cqw; /* 3 cm / 2 cm */
+  color: oklch(21.1% 0.005 67.6);
+  background-color: var(--proof);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-0);
+  box-shadow: var(--shadow-proof);
+  font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+  font-size: 2.02cqw; /* 12 pt */
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Guias de margem: mostram a norma, não decoram. */
+.guideTop,
+.guideLeft,
+.guideRight,
+.guideBottom {
+  position: absolute;
+  pointer-events: none;
+  border-color: oklch(40.6% 0.074 38.8 / 0.16);
+}
+
+.guideTop {
+  top: calc(14.29cqw - 0.6cqw);
+  left: 0;
+  right: 0;
+  border-top: 1px dashed;
+}
+
+.guideLeft {
+  top: 0;
+  bottom: 0;
+  left: 14.29cqw;
+  border-left: 1px dashed;
+}
+
+.guideRight {
+  top: 0;
+  bottom: 0;
+  right: 9.52cqw;
+  border-right: 1px dashed;
+}
+
+.guideBottom {
+  bottom: 9.52cqw;
+  left: 0;
+  right: 0;
+  border-bottom: 1px dashed;
+}
+
+.pageNumber {
+  position: absolute;
+  top: 6cqw;
+  right: 9.52cqw;
+  font-size: 1.8cqw;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2cqw;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: inherit;
+  font-size: 2.1cqw;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.paragraph {
+  margin: 0;
+  text-indent: 7.14cqw; /* recuo de 1,5 cm */
+}
+
+.citation {
+  margin: 1.2cqw 0 1.2cqw 19.05cqw; /* recuo de 4 cm */
+  font-size: 1.68cqw; /* 10 pt */
+  line-height: 1;
+  text-align: justify;
+}
+
+.stamp {
+  position: absolute;
+  right: 11cqw;
+  bottom: 14cqw;
+  padding: 1.2cqw 2.4cqw;
+  border: 0.35cqw solid var(--success);
+  color: var(--success);
+  font-family: var(--font-serif);
+  font-size: 3cqw;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: rotate(-7deg) scale(1.06);
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+  pointer-events: none;
+}
+
+.sheet[data-stamped="true"] .stamp {
+  opacity: 0.9;
+  transform: rotate(-7deg) scale(1);
+}
+
+.caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  line-height: var(--leading-dense);
+  color: var(--muted);
+}
