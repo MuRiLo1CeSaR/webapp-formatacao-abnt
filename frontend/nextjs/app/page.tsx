@@ -1,404 +1,305 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
-import { Dropzone } from "../components/dropzone";
+import { Container, Stack } from "../components/primitives";
+import { Dropzone } from "../components/ui/dropzone";
+import { Footer } from "../components/ui/footer";
+import { Nav } from "../components/ui/nav";
+import { Sheet } from "../components/ui/sheet";
+import { Field, Select } from "../components/ui";
 import {
-  DocumentBar,
-  type DocumentBarStatus,
-} from "../components/document-bar";
-import { LinterPanel } from "../components/linter-panel";
-import { PrivacySeal } from "../components/privacy-seal";
-import { EditorialButton } from "../components/editorial-button";
-import { MetadataForm } from "../components/metadata-form";
-import { DocumentPreview } from "../components/document-preview";
-import { DownloadAction } from "../components/download-action";
-import { ErrorBanner } from "../components/error-banner";
-import { SpecimenSheet } from "../components/specimen-sheet";
-import { BrandMark } from "../components/icons";
-
-import {
-  healthCheck,
-  lintDocument,
-  formatDocument,
-  apiErrorMessage,
-  AbntApiError,
-} from "../lib/api";
-import type {
-  AbntDocument,
-  FormatRequest,
-  FormatResponse,
-  LintResponse,
-  LinterItem,
-} from "../lib/contract";
-import { extractDocxHtml, htmlToFormatRequest } from "../lib/mammoth-converter";
+  extractDocxHtml,
+  htmlToFormatRequest,
+} from "../lib/mammoth-converter";
+import { lintDocument, apiErrorMessage, formatDocument } from "../lib/api";
+import type { FormatResponse, LintResponse, FormatRequest } from "../lib/contract";
 import styles from "./page.module.css";
 
-type Step = "idle" | "metadata" | "lint" | "done";
+type WorkType = FormatRequest["document"]["metadata"]["workType"];
 
-const STEPS = ["Documento", "Dados", "Revisão", "Baixar"] as const;
+/**
+ * Estágio 4 — página principal.
+ *
+ * Hero: a ficha de conferência rola à esquerda; a prova A4 fica presa ao
+ * lado. Nunca hero centralizado com frase + CTA: o estado do trabalho é
+ * legível de relance porque a ficha tem itens, não cards; a folha tem
+ * margens, não ilustrações.
+ */
+export default function HomePage() {
+  const [received, setReceived] = useState<File | null>(null);
+  const [metadata, setMetadata] = useState<FormatRequest["document"]["metadata"]>({
+    title: "",
+    author: { name: "" },
+    institution: "",
+    course: "",
+    workType: "outro",
+  });
+  const [stage, setStage] = useState<"upload" | "meta" | "review" | "done">("upload");
 
-function stepIndex(step: Step): number {
-  if (step === "metadata") return 1;
-  if (step === "lint") return 2;
-  if (step === "done") return 3;
-  return 0;
-}
-
-export default function EditorPage() {
-  const [step, setStep] = useState<Step>("idle");
-  const [file, setFile] = useState<File | null>(null);
-  const [draft, setDraft] = useState<FormatRequest | null>(null);
-  const [lintResult, setLintResult] = useState<LintResponse | null>(null);
-  const [formatResult, setFormatResult] = useState<FormatResponse | null>(null);
-  const [apiError, setApiError] = useState<{ message: string; status?: number } | null>(null);
-  const [apiOnline, setApiOnline] = useState<boolean | null>(null);
   const [linting, setLinting] = useState(false);
+  const [lintResult, setLintResult] = useState<LintResponse | null>(null);
+  const [lintError, setLintError] = useState<string | null>(null);
+  const [previewHtml, setPreviewHtml] = useState<string | null>(null);
+  const [formatResult, setFormatResult] = useState<FormatResponse | null>(null);
+  const [formatError, setFormatError] = useState<string | null>(null);
   const [formatting, setFormatting] = useState(false);
-  const deskRef = useRef<HTMLElement>(null);
 
-  const checkApi = useCallback(() => {
-    setApiOnline(null);
-    healthCheck()
-      .then(() => setApiOnline(true))
-      .catch(() => setApiOnline(false));
-  }, []);
-
-  useEffect(() => {
-    checkApi();
-  }, [checkApi]);
-
-  useEffect(() => {
-    if (step === "lint" || step === "done") {
-      deskRef.current?.focus({ preventScroll: true });
-      deskRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
-    }
-  }, [step]);
-
-  const clearError = useCallback(() => setApiError(null), []);
-
-  const handleFile = useCallback(async (nextFile: File) => {
-    setFile(nextFile);
-    setDraft(null);
-    setLintResult(null);
-    setFormatResult(null);
-    setApiError(null);
-    setStep("metadata");
-    try {
-      const { html } = await extractDocxHtml(nextFile);
-      setDraft(htmlToFormatRequest(html, nextFile.name));
-    } catch (err) {
-      setApiError({ message: apiErrorMessage(err) });
-      setFile(null);
-      setStep("idle");
-    }
-  }, []);
-
-  const requiredMissing = useCallback((): string[] => {
-    if (!draft) return ["documento"];
-    const m = draft.document.metadata;
-    const missing: string[] = [];
-    if (!m.title) missing.push("título");
-    if (!m.author?.name) missing.push("autor");
-    if (!m.institution) missing.push("instituição");
-    if (!m.course) missing.push("curso");
-    return missing;
-  }, [draft]);
-
-  const handleLint = useCallback(async () => {
-    if (!draft) return;
-    const missing = requiredMissing();
-    if (missing.length > 0) {
-      setApiError({
-        message: `Faltam dados da capa: ${missing.join(", ")}. Preencha e confira de novo.`,
-        status: 422,
-      });
-      return;
-    }
-    setApiError(null);
+  async function handleLint() {
+    if (!received) return;
     setLinting(true);
+    setLintError(null);
+    setPreviewHtml(null);
     try {
-      const result = await lintDocument(draft);
+      const { html } = await extractDocxHtml(received);
+      const request = htmlToFormatRequest(html, received.name);
+      // Mescla os metadados preenchidos pelo usuário no contrato gerado
+      request.document.metadata = { ...request.document.metadata, ...metadata };
+      const result = await lintDocument(request);
       setLintResult(result);
-      setStep("lint");
+      if (html.trim()) setPreviewHtml(html);
+      setStage("review");
     } catch (err) {
-      setApiError({
-        message: apiErrorMessage(err),
-        status: err instanceof AbntApiError ? err.status : undefined,
-      });
+      setLintError(apiErrorMessage(err));
     } finally {
       setLinting(false);
     }
-  }, [draft, requiredMissing]);
+  }
 
-  const handleFormat = useCallback(async () => {
-    if (!draft) return;
-    setApiError(null);
+  async function handleFormat() {
+    if (!received || !lintResult) return;
     setFormatting(true);
+    setFormatError(null);
     try {
-      const result = await formatDocument(draft);
+      const { html } = await extractDocxHtml(received);
+      const request = htmlToFormatRequest(html, received.name);
+      request.document.metadata = { ...request.document.metadata, ...metadata };
+      const result = await formatDocument(request);
       setFormatResult(result);
-      setStep("done");
+      setStage("done");
     } catch (err) {
-      setApiError({
-        message: apiErrorMessage(err),
-        status: err instanceof AbntApiError ? err.status : undefined,
-      });
+      setFormatError(apiErrorMessage(err));
     } finally {
       setFormatting(false);
     }
-  }, [draft]);
+  }
 
-  const handleReset = useCallback(() => {
-    setStep("idle");
-    setFile(null);
-    setDraft(null);
-    setLintResult(null);
-    setFormatResult(null);
-    setApiError(null);
-  }, []);
+  function setMetaField<K extends keyof FormatRequest["document"]["metadata"]>(
+    key: K,
+    value: FormatRequest["document"]["metadata"][K],
+  ) {
+    setMetadata((prev) => ({ ...prev, [key]: value }));
+  }
 
-  const handleDocumentChange = useCallback((document: AbntDocument) => {
-    setDraft((current) => (current ? { ...current, document } : current));
-  }, []);
+  function setAuthorField<K extends keyof FormatRequest["document"]["metadata"]["author"]>(
+    key: K,
+    value: FormatRequest["document"]["metadata"]["author"][K],
+  ) {
+    setMetadata((prev) => ({
+      ...prev,
+      author: { ...prev.author, [key]: value },
+    }));
+  }
 
-  const linterItems: LinterItem[] = (lintResult?.violations ?? []).map((v, i) => ({
-    id: `${v.location ?? "root"}-${i}`,
-    severity: v.severity === "warning" ? "warn" : "error",
-    message: v.message,
-    rule: v.rule,
-  }));
+  function metadataValid(): boolean {
+    return Boolean(
+      metadata.title.trim() &&
+        metadata.author.name.trim() &&
+        metadata.institution.trim() &&
+        metadata.course.trim()
+    );
+  }
 
-  const clean = Boolean(lintResult?.valid) && linterItems.length === 0;
-  const current = stepIndex(step);
-
-  const documentStatus: DocumentBarStatus =
-    step === "lint"
-      ? clean
-        ? { label: "Conferido", tone: "success" }
-        : { label: "Revisão pendente", tone: "warn" }
-      : step === "done"
-        ? { label: "Pronto", tone: "success" }
-        : { label: "Rascunho", tone: "accent" };
+  function metadataError(): string {
+    if (metadataValid()) return "";
+    const faltando: string[] = [];
+    if (!metadata.title.trim()) faltando.push("título do trabalho");
+    if (!metadata.author.name.trim()) faltando.push("autor");
+    if (!metadata.institution.trim()) faltando.push("instituição");
+    if (!metadata.course.trim()) faltando.push("curso");
+    return `Preencha os campos obrigatórios: ${faltando.join(", ")}.`;
+  }
 
   return (
-    <main className={styles.root}>
-      <h1 className="visually-hidden">Formatar documento pelas normas ABNT</h1>
+    <div className={styles.shell}>
+      <Nav norms="NBR 14724 · 10520 · 6027" />
 
-      <header className={styles.masthead}>
-        <div className={styles.brand}>
-          <BrandMark className={styles.brandMark} />
-          <span className={styles.brandText}>
-            <span className={styles.brandName}>ABNT Editorial</span>
-            <span className={styles.brandSub}>revisão de formatação</span>
-          </span>
-        </div>
-        <p className={styles.norms}>NBR 14724 · 10520 · 6027</p>
-      </header>
-
-      {file ? (
-        <div className={styles.documentBarWrap}>
-          <DocumentBar
-            fileName={file.name}
-            fileSize={file.size}
-            status={documentStatus}
-            onReplace={handleFile}
-            onRemove={handleReset}
-          />
-        </div>
-      ) : null}
-
-      <ErrorBanner
-        message={apiError?.message ?? null}
-        onDismiss={clearError}
-        status={apiError?.status}
-      />
-
-      <div className={styles.workspace}>
-        <aside className={styles.controls} aria-label="Documento e dados">
-          <ol className={styles.steps} aria-label="Etapas">
-            {STEPS.map((label, index) => (
-              <li
-                key={label}
-                className={styles.step}
-                aria-current={index === current ? "step" : undefined}
-                data-state={
-                  index < current ? "done" : index === current ? "current" : "next"
-                }
-              >
-                <span className={styles.stepNumber} aria-hidden="true">
-                  {index + 1}
-                </span>
-                {label}
-              </li>
-            ))}
-          </ol>
-
-          {!file ? (
-            <>
+      <main className={styles.main}>
+        <Container size="page" className={styles.container}>
+        <Stack gap={8} className={styles.stack}>
+          {/* Hero: ficha + prova lado a lado (telas ≥ 980 px). */}
+          <section className={styles.hero}>
+            <div className={styles.ficha} aria-label="Ficha de conferência">
+              <h1 className={styles.title}>Uma última revisão de banca</h1>
+              <p className={styles.subtitle}>
+                A ficha é o que o orientador preenche na margem: cada exigência
+                da norma vira um item verificável. A folha à direita é a prova
+                que a ficha acompanha — margens, entrelinha e citações no
+                lugar.
+              </p>
+              <p className={styles.subtle}>
+                Lê o <span className={styles.code}>docx</span> no seu
+                navegador, lista o que está fora da norma e gera o
+                <span className={styles.code}>docx</span> formatado. O arquivo
+                original nunca sai do seu computador.
+              </p>
               <Dropzone
-                accept=".docx"
-                onFileChange={handleFile}
-                disabled={linting || formatting}
+                label="Envie o arquivo .docx"
+                onFiles={(files) => {
+                  setReceived(files[0]);
+                  setStage("meta");
+                }}
               />
-              <PrivacySeal />
-              <div className={styles.scope}>
-                <p className={styles.scopeTitle}>O que a revisão confere</p>
-                <dl className={styles.scopeList}>
-                  <div className={styles.scopeRow}>
-                    <dt>Apresentação</dt>
-                    <dd>margens, fonte, entrelinha e recuo · NBR 14724</dd>
+              {stage === "meta" && received && (
+                <section className={styles.metaPanel} aria-label="Metadados do trabalho">
+                  <h2 className={styles.metaTitle}>Identifique o trabalho</h2>
+                  <p className={styles.metaNote}>
+                    Esses dados aparecem na capa e na folha de aprovação.
+                    Preencha antes de conferir as normas.
+                  </p>
+                  <div className={styles.metaGrid}>
+                    <Field
+                      label="Título do trabalho"
+                      defaultValue={metadata.title}
+                      hint="Como aparece na capa e na folha de aprovação."
+                      onChange={(e) => setMetaField("title", e.target.value)}
+                    />
+                    <Field
+                      label="Autor"
+                      defaultValue={metadata.author.name}
+                      hint="Nome completo do autor."
+                      onChange={(e) => setAuthorField("name", e.target.value)}
+                    />
+                    <Field
+                      label="Instituição"
+                      defaultValue={metadata.institution}
+                      hint="Instituição de ensino."
+                      onChange={(e) => setMetaField("institution", e.target.value)}
+                    />
+                    <Field
+                      label="Curso"
+                      defaultValue={metadata.course}
+                      hint="Curso de graduação ou pós-graduação."
+                      onChange={(e) => setMetaField("course", e.target.value)}
+                    />
+                    <Select
+                      label="Tipo de trabalho"
+                      defaultValue={metadata.workType}
+                      hint="TCC, dissertação, tese, artigo ou outro."
+                      onChange={(e) =>
+                        setMetaField("workType", e.target.value as WorkType)
+                      }
+                    >
+                      <option value="tcc">TCC</option>
+                      <option value="dissertacao">Dissertação</option>
+                      <option value="tese">Tese</option>
+                      <option value="artigo">Artigo</option>
+                      <option value="relatorio">Relatório</option>
+                      <option value="outro">Outro</option>
+                    </Select>
                   </div>
-                  <div className={styles.scopeRow}>
-                    <dt>Citações</dt>
-                    <dd>recuo e formato no corpo do texto · NBR 10520</dd>
-                  </div>
-                  <div className={styles.scopeRow}>
-                    <dt>Estrutura</dt>
-                    <dd>ordem das seções preliminares</dd>
-                  </div>
-                </dl>
-              </div>
-            </>
-          ) : null}
-
-          {draft ? (
-            <MetadataForm
-              document={draft.document}
-              onChange={handleDocumentChange}
-            />
-          ) : null}
-
-          {draft ? (
-            <div className={styles.actions}>
-              <EditorialButton
-                variant="primary"
-                fullWidth
-                onClick={handleLint}
-                disabled={linting || apiOnline !== true}
-              >
-                {linting ? "Conferindo…" : "Conferir normas ABNT"}
-              </EditorialButton>
-
-              {apiOnline === false ? (
-                <p className={styles.actionHint}>
-                  O servidor de revisão não respondeu. Inicie o backend e{" "}
+                  <p className={styles.metaErrors}>
+                    {metadataError()}
+                  </p>
                   <button
-                    type="button"
-                    className={styles.inlineButton}
-                    onClick={checkApi}
+                    className={styles.metaBtn}
+                    disabled={!metadataValid()}
+                    onClick={handleLint}
                   >
-                    verifique de novo
+                    Conferir normas ABNT
                   </button>
-                  .
-                </p>
-              ) : (
-                <p className={styles.actionHint}>
-                  A revisão não altera o arquivo. Ela lista o que está fora da
-                  norma para você decidir o que corrigir.
-                </p>
+                </section>
+              )}
+              {linting && <p className={styles.lintStatus}>Conferindo…</p>}
+              {lintError && (
+                <p className={styles.lintError}>{lintError}</p>
+              )}
+              {lintResult && (
+                <section className={styles.lintPanel} aria-label="Revisão das normas">
+                  <h2 className={styles.lintTitle}>Revisão das normas</h2>
+                  <p className={styles.lintSummary}>
+                    {lintResult.violationCount} item{(lintResult.violationCount !== 1 ? "s" : "")} ·
+                    {lintResult.errorCount} erro{(lintResult.errorCount !== 1 ? "s" : "")} ·
+                    {lintResult.warningCount} aviso{(lintResult.warningCount !== 1 ? "s" : "")}
+                  </p>
+                  <dl className={styles.lintList}>
+                    {lintResult.violations.map((v, i) => (
+                      <div key={i} className={styles.lintItem}>
+                        <dt className={styles.lintRule}>{v.rule}</dt>
+                        <dd className={styles.lintMessage}>{v.message}</dd>
+                        {v.severity === "error" && (
+                          <span className={styles.lintSevError}>Erro</span>
+                        )}
+                        {v.severity === "warning" && (
+                          <span className={styles.lintSevWarn}>Aviso</span>
+                        )}
+                        {v.severity === "info" && (
+                          <span className={styles.lintSevInfo}>Informação</span>
+                        )}
+                      </div>
+                    ))}
+                  </dl>
+                  {!lintResult.valid && (
+                    <p className={styles.lintHint}>
+                      Ajuste os itens acima e confira novamente.
+                    </p>
+                  )}
+                </section>
+              )}
+              {previewHtml && lintResult && (
+                <section className={styles.previewPanel} aria-label="Pré-visualização do documento">
+                  <h2 className={styles.previewTitle}>Pré-visualização da prova</h2>
+                  <div className={styles.previewBody} dangerouslySetInnerHTML={{ __html: previewHtml }} />
+                  {formatResult ? (
+                    formatResult.downloadUrl ? (
+                      <a
+                        className={styles.downloadBtn}
+                        href={formatResult.downloadUrl}
+                        download
+                      >
+                        Baixar .docx formatado
+                      </a>
+                    ) : (
+                      <button
+                        className={styles.downloadBtn}
+                        disabled={
+                          formatting ||
+                          formatResult.status !== "done" ||
+                          !formatResult.downloadUrl
+                        }
+                        onClick={handleFormat}
+                      >
+                        {formatting
+                          ? "Gerando…"
+                          : formatResult.status === "done"
+                            ? "Gerar .docx e baixar"
+                            : "Corrija os erros antes de gerar"}
+                      </button>
+                    )
+                  ) : (
+                    <button
+                      className={styles.downloadBtn}
+                      disabled={!lintResult.valid}
+                      onClick={handleFormat}
+                    >
+                      {lintResult.valid ? "Gerar .docx e baixar" : "Corrija os erros antes de gerar"}
+                    </button>
+                  )}
+                  {formatError && (
+                    <p className={styles.lintError}>{formatError}</p>
+                  )}
+                </section>
               )}
             </div>
-          ) : null}
-        </aside>
+            <aside className={styles.prova} aria-label="Prova de saída">
+              <Sheet stamped={false} />
+            </aside>
+          </section>
+        </Stack>
+      </Container>
+      </main>
 
-        <section
-          className={styles.desk}
-          aria-label="Documento"
-          ref={deskRef}
-          tabIndex={-1}
-        >
-          {step === "idle" ? (
-            <div className={styles.specimen}>
-              <div className={styles.caption}>
-                <p className={styles.captionTitle}>Amostra de saída</p>
-                <p className={styles.captionText}>
-                  Página no padrão NBR 14724: margens 3 cm (superior e esquerda)
-                  e 2 cm (inferior e direita), entrelinha 1,5, corpo 12 pt e
-                  recuo de 1,5 cm. Envie seu .docx para ver a sua folha aqui.
-                </p>
-              </div>
-              <div className={styles.specimenFigure}>
-                <SpecimenSheet />
-              </div>
-            </div>
-          ) : null}
-
-          {step === "metadata" && draft ? (
-            <DocumentPreview
-              document={draft.document}
-              formatting={draft.document.formatting}
-            />
-          ) : null}
-
-          {step === "lint" && draft ? (
-            <>
-              <LinterPanel items={linterItems} />
-              <DocumentPreview
-                document={draft.document}
-                formatting={draft.document.formatting}
-                stamped={clean}
-              />
-              <div className={styles.deskActions}>
-                <EditorialButton
-                  variant="secondary"
-                  onClick={() => setStep("metadata")}
-                >
-                  Ajustar dados
-                </EditorialButton>
-                <EditorialButton
-                  variant="primary"
-                  onClick={handleFormat}
-                  disabled={formatting || apiOnline !== true}
-                >
-                  {formatting ? "Gerando…" : "Gerar .docx e baixar"}
-                </EditorialButton>
-              </div>
-            </>
-          ) : null}
-
-          {step === "done" ? (
-            <>
-              <div className={styles.doneHead}>
-                <h2 className={styles.doneTitle}>Arquivo pronto</h2>
-                <p className={styles.doneLead}>
-                  {formatResult?.warnings?.length
-                    ? `O gerador registrou ${formatResult.warnings.length} aviso(s). Leia antes de entregar à banca.`
-                    : "Sem avisos na geração. O arquivo segue as normas conferidas."}
-                </p>
-              </div>
-
-              <DownloadAction
-                fileName={formatResult?.documentName ?? null}
-                base64={formatResult?.docxBase64 ?? null}
-                downloadUrl={formatResult?.downloadUrl ?? null}
-              />
-
-              <div className={styles.deskActions}>
-                <EditorialButton variant="ghost" onClick={handleReset}>
-                  Nova revisão
-                </EditorialButton>
-              </div>
-
-              {draft ? (
-                <DocumentPreview
-                  document={draft.document}
-                  formatting={draft.document.formatting}
-                  label="Documento gerado"
-                />
-              ) : null}
-            </>
-          ) : null}
-        </section>
-      </div>
-
-      <footer className={styles.footer}>
-        <span>ABNT Editorial</span>
-        <span className={styles.footerNote}>
-          Referência: NBR 14724 (apresentação e estrutura), NBR 10520 (citações)
-          e NBR 6027 (sumário).
-        </span>
-      </footer>
-    </main>
+      <Footer note="Referência: NBR 14724 (apresentação e estrutura), NBR 10520 (citações) e NBR 6027 (sumário)." />
+    </div>
   );
 }

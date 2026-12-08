@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Instrument_Sans, Newsreader } from "next/font/google";
+import { Literata, Public_Sans } from "next/font/google";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const literata = Literata({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  variable: "--font-literata",
   display: "swap",
-  adjustFontFallback: false,
 });
 
-const instrumentSans = Instrument_Sans({
+const publicSans = Public_Sans({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-public-sans",
   display: "swap",
 });
 
@@ -46,7 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="pt-BR"
-      className={`${newsreader.variable} ${instrumentSans.variable}`}
+      className={`${literata.variable} ${publicSans.variable}`}
     >
       <body>{children}</body>
     </html>
